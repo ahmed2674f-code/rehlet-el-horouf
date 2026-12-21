@@ -415,14 +415,15 @@ function segs(t){
   if(buf.length)out.push([buf.join(' '),V]);
   return out;
 }
-let sayId=0;
+let sayId=0,lastCancel=0;
+function hush(){try{if(SS&&(SS.speaking||SS.pending)){SS.cancel();lastCancel=Date.now()}}catch(e){}}
 function say(parts,cb){
   const arr=[].concat(parts).filter(Boolean);const id=++sayId;
   let done=false;const fin=()=>{if(!done){done=true;if(cb&&id===sayId)cb()}};
   if(cb)later(fin,3500+arr.join('').length*150);
   if(!arr.length){if(cb)later(fin,600);return}
   if(engine()==='claude'){
-    try{SS&&SS.cancel()}catch(e){}
+    hush();
     T.speak(arr.map(text=>({text,language:'ar',rate:Math.max(.7,S.rate)}))).then(fin).catch(e=>{if(e&&e.code==='not_granted'){T=null;S.eng='device';sayDevice(arr,id,fin)}});
     return;
   }
@@ -430,20 +431,29 @@ function say(parts,cb){
 }
 function sayDevice(arr,id,fin){
   if(!SS){fin();return}
+  const go=()=>{
+    if(id!==sayId)return;
+    try{
+      const list=arr.flatMap(segs);
+      list.forEach(([t,v],i)=>{
+        const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'ar-EG';if(v)u.voice=v;u.rate=S.rate;
+        if(i===list.length-1)u.onend=fin;
+        SS.speak(u);
+      });
+      if(SS.paused)SS.resume();
+    }catch(e){fin()}
+  };
+  // Chrome drops an utterance queued right after cancel(): cancel only when something is playing, then wait a moment
   try{
-    SS.cancel();
-    const list=arr.flatMap(segs);
-    list.forEach(([t,v],i)=>{
-      const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'ar-EG';if(v)u.voice=v;u.rate=S.rate;
-      if(i===list.length-1)u.onend=fin;
-      SS.speak(u);
-    });
+    hush();
+    const wait=150-(Date.now()-lastCancel);
+    if(wait>0)setTimeout(go,wait);else go();
   }catch(e){fin()}
 }
 
 /* ---------- navigation ---------- */
 function show(id){
-  stopGame();try{SS&&SS.cancel()}catch(e){}try{T&&T.stop()}catch(e){}
+  stopGame();hush();try{T&&T.stop()}catch(e){}
   const sec=id==='hk'?'syl':id;
   document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===sec));
   window.scrollTo(0,0);
