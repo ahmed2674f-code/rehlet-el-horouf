@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>رحلة الحروف</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رحلة الحروف">
+<meta name="theme-color" content="#8fd6ff">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="claude:search" content="لعبة تعليمية للأطفال لتعلّم الحروف العربية والمقاطع مثل دا دي دو. يمرّ الطفل على خريطة حروف، يسمع الحرف، يرسمه بإصبعه، يفرقع البالونات، يختار الصورة التي تبدأ بالحرف، ويتعلّم الحركات القصيرة وأشكال الحرف في أول الكلمة ووسطها وآخرها، ويجمع ملصقات في ألبوم. رسوم ملوّنة بسماء وكثبان رملية وجمل كرتوني، وتشبه تطبيقات تعليم الأبجدية للأطفال.">
+<script>
+// shows any script error on screen, so a problem on a tablet can be reported
+window.addEventListener('error',function(e){try{var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3cd;color:#5c4400;border-radius:12px;padding:10px;font:14px/1.4 Tahoma,sans-serif;direction:ltr;text-align:left';(document.body||document.documentElement).appendChild(d)}d.textContent='Error: '+(e.message||e)+' @'+(e.lineno||'')+' | '+navigator.userAgent}catch(_){}});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#8fd6ff;--sky2:#d9f2ff;--sand:#ffd36e;--card:#ffffff;--ink:#2b2140;--soft:#5d5373;--acc:#ff6b57;--acc2:#c94a3a;--ok:#2fbf71;--gold:#ffb703;--lock:#d5dbe5--dn:#e9fbef;--sel:#e6efff}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--sky:light-dark(#8fd6ff,#1c2757);--sky2:light-dark(#d9f2ff,#26326b);--sand:light-dark(#ffd36e,#7a5a25);--card:light-dark(#ffffff,#2d3778);--ink:light-dark(#2b2140,#fff4dc);--soft:light-dark(#5d5373,#c9c3e6);--acc:#ff6b57;--acc2:#c94a3a;--ok:#2fbf71;--gold:#ffb703;--lock:light-dark(#d5dbe5,#3a4373);--dn:light-dark(#e9fbef,#24504a);--sel:light-dark(#e6efff,#2a3f8f)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--sky);color:var(--ink);font:18px/1.5 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;padding:0}
+button:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+h1,h2,p{margin:0}
+.scr{display:none;min-height:100vh;min-height:100dvh;flex-direction:column}.scr.on{display:flex}
+.go{background:var(--acc);color:#fff;border-radius:999px;padding:8px 30px;font-size:24px;font-weight:800;box-shadow:0 6px 0 var(--acc2)}
+.sec{background:var(--card);border-radius:999px;padding:8px 24px;font-size:20px;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.go:active,.sec:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top))}
+.bar h2{flex:1;font-size:28px;line-height:1.1}
+.back{white-space:nowrap;background:var(--card);border-radius:999px;padding:4px 18px;font-size:20px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<style>
+#home{align-items:center;text-align:center;background:linear-gradient(var(--sky) 60%,var(--sand) 60%);padding-bottom:24px}
+#home .bar{width:100%;justify-content:flex-start}
+#home{position:relative}#home>*{position:relative}
+#home>.deco{position:absolute;top:clamp(110px,16vw,150px);left:0;right:0;margin:auto;width:min(96vw,700px);pointer-events:none}
+:root[data-theme=dark] .deco>g:first-child{fill:#f3f0c8}:root[data-theme=dark] .deco>g:first-child g{stroke:none}
+.par{font-size:15px;color:var(--soft);background:var(--sky2);border-radius:999px;padding:2px 16px}
+#home h1{font-size:clamp(44px,9vw,72px);line-height:1.05;font-weight:800;color:#fff;text-shadow:0 4px 0 #3a86ff;margin-top:4px}
+:root[data-theme=dark] #home h1{text-shadow:0 4px 0 #0d1433}
+.hero{position:relative;width:min(92vw,520px);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:38vh}
+.hero svg{width:min(78vw,420px);height:auto;display:block;cursor:pointer}
+.bub{background:var(--card);border-radius:24px;padding:8px 20px;font-size:20px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.12);position:relative;max-width:90%}
+.bub::after{content:"";position:absolute;bottom:-12px;right:40%;border:12px solid transparent;border-top-color:var(--card);border-bottom:0}
+.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:min(94vw,660px);margin-top:8px}.mb{grid-column:span 2}.mb:nth-child(n+4){grid-column:span 3}
+.mb{background:var(--card);border-radius:28px;padding:14px 6px 10px;box-shadow:0 7px 0 rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;gap:2px}
+.mb:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.mb .g{font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.2}
+.mb .t{font-size:clamp(18px,4vw,24px);font-weight:800;color:var(--soft)}
+.mb:nth-child(1) .g{color:var(--acc)}.mb:nth-child(2) .g{color:#3a86ff}.mb:nth-child(3) .g{color:#b46cff}.mb:nth-child(4) .g{color:var(--ok)}.mb:nth-child(5) .g{color:var(--gold)}
+.nov{margin-top:14px;background:#fff3cd;color:#5c4400;border-radius:16px;padding:8px 16px;font-size:16px;max-width:min(94vw,640px)}
+</style>
+<section class="scr on" id="home">
+  <div class="bar"><button class="par" id="toPar">للأهل ⚙</button></div>
+  <h1>رحلة الحروف</h1>
+  <svg class="deco" viewBox="0 0 700 260" aria-hidden="true">
+    <g fill="#ffd23f"><circle cx="120" cy="110" r="46"/><g stroke="#ffd23f" stroke-width="10" stroke-linecap="round"><path d="M120 34v-22M120 186v22M44 110h-22M196 110h22M66 56l-15-15M174 164l15 15M174 56l15-15M66 164l-15 15"/></g></g>
+    <g fill="#fff" opacity=".95"><ellipse cx="470" cy="70" rx="70" ry="28"/><ellipse cx="430" cy="58" rx="40" ry="30"/><ellipse cx="510" cy="52" rx="36" ry="26"/>
+    <ellipse cx="610" cy="190" rx="54" ry="22"/><ellipse cx="585" cy="178" rx="30" ry="22"/><ellipse cx="300" cy="210" rx="44" ry="18"/><ellipse cx="282" cy="200" rx="24" ry="18"/></g>
+    <g fill="none" stroke="#3a86ff" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M330 110q10-10 20 0q10-10 20 0"/><path d="M380 140q8-8 16 0q8-8 16 0"/></g>
+  </svg>
+  <div class="hero">
+    <p class="bub" id="hb">أهلًا! أنا جمّول. يلّا نلعب بالحروف</p>
+    <svg id="camel" viewBox="0 0 260 210" role="img" aria-label="جمّول الجمل">
+      <ellipse cx="130" cy="200" rx="100" ry="9" fill="rgba(0,0,0,.12)"/>
+      <path d="M196 112 q30 10 26 44" stroke="#b9772f" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <rect x="84" y="128" width="17" height="70" rx="8" fill="#c98a3c"/>
+      <rect x="106" y="132" width="17" height="66" rx="8" fill="#b9772f"/>
+      <rect x="158" y="132" width="17" height="66" rx="8" fill="#b9772f"/>
+      <rect x="180" y="128" width="17" height="70" rx="8" fill="#c98a3c"/>
+      <ellipse cx="140" cy="122" rx="66" ry="38" fill="#e3a85c"/>
+      <ellipse cx="140" cy="88" rx="38" ry="32" fill="#e3a85c"/>
+      <path d="M118 78 q22 -18 44 0" stroke="#f2c482" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <rect x="56" y="58" width="30" height="78" rx="15" fill="#e3a85c" transform="rotate(-18 71 97)"/>
+      <ellipse cx="52" cy="54" rx="34" ry="24" fill="#e8b068"/>
+      <ellipse cx="74" cy="34" rx="7" ry="11" fill="#c98a3c" transform="rotate(25 74 34)"/>
+      <circle cx="44" cy="46" r="7" fill="#2b2140"/><circle cx="46" cy="44" r="2.4" fill="#fff"/>
+      <circle cx="62" cy="60" r="6" fill="#ff9a8a" opacity=".7"/>
+      <path d="M26 62 q10 9 22 2" stroke="#2b2140" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="24" cy="52" r="2.5" fill="#7a4a1a"/>
+      <path d="M108 60 l6 -16 l8 14 l8 -16 l6 18" fill="#ff6b57"/>
+      <rect x="104" y="108" width="72" height="16" rx="8" fill="#3a86ff"/>
+      <circle cx="122" cy="116" r="4" fill="#ffb703"/><circle cx="140" cy="116" r="4" fill="#fff"/><circle cx="158" cy="116" r="4" fill="#ffb703"/>
+    </svg>
+  </div>
+  <div class="menu">
+    <button class="mb" data-go="map"><span class="g">أ ب ت</span><span class="t">الحروف</span></button>
+    <button class="mb" data-go="syl"><span class="g">دا دي دو</span><span class="t">المقاطع</span></button>
+    <button class="mb" data-go="hk"><span class="g">دَ دِ دُ</span><span class="t">الحركات</span></button>
+    <button class="mb" data-go="forms"><span class="g">بـ ـبـ ـب</span><span class="t">أشكال الحرف</span></button>
+    <button class="mb" data-go="album"><span class="g" id="hStk">★ 0</span><span class="t">ألبومي</span></button>
+  </div>
+  <p class="nov" id="nov" hidden>مفيش صوت عربي على الجهاز ده، فاللعبة مش هتتكلم. الطريقة في شاشة «للأهل».</p>
+</section>
+
+<!-- ============ MAP ============ -->
+<style>
+#map{background:var(--sky)}
+.zone{background:var(--sand);padding:16px 16px 24px;margin-top:8px}
+.zone:nth-of-type(odd){background:var(--sky2)}
+.zone h3{margin:0 0 10px;font-size:22px}
+.zone p{font-size:15px;color:var(--soft);margin:-6px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:12px;max-width:900px}
+.tile{background:var(--card);border-radius:26px;aspect-ratio:1;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(0,0,0,.14);line-height:1}
+.tile .tl{font-size:46px;font-weight:800;line-height:1.3}
+.tile .ts{font-size:16px;color:#c7ccd8;letter-spacing:1px}.tile .ts b{color:var(--gold);font-weight:400}
+.tile.dn{background:var(--dn)}
+.tile.lk{background:var(--lock);color:var(--soft);box-shadow:none}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.14)}
+</style>
+<section class="scr" id="map">
+  <div class="bar"><button class="back" data-go="home">→ رجوع</button><h2>خريطة الحروف</h2></div>
+  <div class="zone"><h3>حروف المدرسة</h3><div class="tiles" id="mS"></div></div>
+  <div class="zone"><h3>حروف جديدة</h3><p id="mNote"></p><div class="tiles" id="mN"></div></div>
+</section>
+
+<!-- ============ STATION ============ -->
+<style>
+#station{background:var(--sky)}
+.dots{display:flex;gap:8px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--card);opacity:.6}
+.dots i.d{background:var(--ok);opacity:1}.dots i.c{background:var(--acc);opacity:1;transform:scale(1.25)}
+.badge{white-space:nowrap;font-size:34px;font-weight:800;background:var(--card);border-radius:18px;padding:0 16px;line-height:1.4}
+.guide{display:flex;align-items:center;gap:10px;padding:0 16px;justify-content:center}
+.guide .m{font-size:38px}
+.guide p{background:var(--card);border-radius:18px;padding:4px 16px;font-size:19px;font-weight:700}
+#play{flex:1;display:flex;flex-direction:column;align-items:center;gap:18px;padding:14px 16px 28px}
+.big{font-size:min(40vw,200px);font-weight:800;line-height:1.25;background:var(--card);border-radius:40px;width:min(72vw,300px);height:min(72vw,300px);box-shadow:0 8px 0 rgba(0,0,0,.12);color:var(--acc)}
+.big.w{animation:wig .5s}
+@keyframes wig{25%{transform:rotate(-8deg) scale(1.06)}75%{transform:rotate(8deg) scale(1.06)}}
+.word{display:flex;align-items:center;gap:14px;background:var(--sand);border-radius:26px;padding:6px 26px;font-size:34px;font-weight:800;color:#2b2140}
+.word .em{font-size:52px}
+.pad{position:relative;width:min(88vw,420px,58vh);height:min(88vw,420px,58vh);background:var(--card);border-radius:34px;box-shadow:0 8px 0 rgba(0,0,0,.12);overflow:hidden}
+.pad canvas{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:none}
+.cnt{font-size:24px;font-weight:800}
+.sky2{position:relative;width:100%;max-width:820px;flex:1;min-height:52vh;overflow:hidden;border-radius:30px;background:var(--sky2)}
+.bal{position:absolute;width:84px;height:100px;animation:up linear forwards;touch-action:none}
+.bal span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50% 50% 46% 46%;background:var(--c);color:#fff;font-size:48px;font-weight:800;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12);transition:transform .25s,opacity .25s}
+.bal::after{content:"";position:absolute;top:98px;left:50%;width:2px;height:40px;background:rgba(0,0,0,.25)}
+.bal.pop{pointer-events:none}.bal.pop span{transform:scale(1.7);opacity:0}.bal.pop::after{opacity:0}
+.bal.sh span{animation:sh .35s}
+@keyframes up{to{transform:translateY(var(--d))}}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.q{font-size:26px;font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.q b{color:var(--acc);font-size:44px}
+.spk{background:var(--card);border-radius:50%;width:52px;height:52px;font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(94vw,620px)}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pic{width:100%;aspect-ratio:1;min-height:96px;background:var(--card);border-radius:28px;font-size:clamp(52px,15vw,96px);box-shadow:0 7px 0 rgba(0,0,0,.12);border:5px solid transparent}
+.pic.right{border-color:var(--ok);background:var(--dn)}.pic.wrong{border-color:var(--acc);opacity:.55}
+.mini{position:absolute;top:-6px;left:-6px;width:44px;height:44px;border-radius:50%;background:var(--sand);font-size:18px}
+.lab{font-size:24px;font-weight:800;min-height:36px}
+.done{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin-top:4vh}
+.stars{font-size:72px;color:var(--gold);line-height:1}.stars span{color:var(--lock)}
+.done h2{font-size:34px}
+.stk{font-size:22px;font-weight:700;background:var(--card);border-radius:24px;padding:8px 22px;display:flex;align-items:center;gap:10px}
+.stk span{font-size:54px}
+</style>
+<section class="scr" id="station">
+  <div class="bar"><button class="back" data-go="map">→ الخريطة</button><div class="dots" id="dots"></div><span style="flex:1"></span><span class="badge" id="stL"></span></div>
+  <div class="guide"><span class="m">🐪</span><p id="tip"></p></div>
+  <div id="play"></div>
+</section>
+
+<!-- ============ SYLLABLES ============ -->
+<style>
+#syl{background:var(--sky)}
+.sylHead{padding:0 16px 10px;font-size:18px;color:var(--soft)}
+#sylT{padding:0 16px 24px}
+#sylT .tile .tl{font-size:clamp(19px,5.4vw,30px);white-space:nowrap}
+.mix{grid-column:1/-1;aspect-ratio:auto!important;padding:10px;background:var(--gold)!important;color:#2b2140}
+.mix .tl{font-size:28px!important}
+.sc{display:flex;flex-direction:column;align-items:center;gap:18px;padding:14px 16px 28px;flex:1}
+.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(94vw,620px)}
+.scard{background:var(--card);border-radius:28px;aspect-ratio:1.1;min-height:90px;font-size:clamp(44px,13vw,84px);font-weight:800;box-shadow:0 7px 0 rgba(0,0,0,.12);border:5px solid transparent}
+.scard.right{border-color:var(--ok)}.scard.wrong{border-color:var(--acc);opacity:.55}
+.slot{min-width:180px;min-height:120px;background:var(--sand);border-radius:30px;font-size:84px;font-weight:800;color:#2b2140;display:flex;align-items:center;justify-content:center;padding:0 28px;line-height:1.3}
+.pick{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.pick button{width:84px;height:84px;background:var(--card);border-radius:24px;font-size:48px;font-weight:800;box-shadow:0 6px 0 rgba(0,0,0,.12);border:4px solid transparent}
+.pick button.sel{border-color:#3a86ff;background:var(--sel)}
+.pick.v button{color:#3a86ff}
+.lbl{font-size:18px;color:var(--soft);font-weight:700}
+</style>
+<section class="scr" id="syl">
+  <div class="bar"><button class="back" data-go="home">→ رجوع</button><h2 id="sylH">المقاطع</h2></div>
+  <p class="sylHead" id="sylP">اختاري حرف ونلعب بمقاطعه: دا، دي، دو</p>
+  <div class="tiles" id="sylT"></div>
+</section>
+<section class="scr" id="sgame">
+  <div class="bar"><button class="back" data-go="syl" id="sgBack">→ رجوع</button><div class="dots" id="sDots"></div><span style="flex:1"></span><span class="badge" id="sgT"></span></div>
+  <div class="guide"><span class="m">🐪</span><p id="sTip"></p></div>
+  <div class="sc" id="sc"></div>
+</section>
+
+<!-- ============ FORMS ============ -->
+<style>
+#forms{background:var(--sky)}
+#fT{padding:0 16px 24px}
+#fT .tile .tl{font-size:clamp(20px,5.6vw,30px);white-space:nowrap}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(94vw,560px)}
+.fcard{background:var(--card);border-radius:28px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;box-shadow:0 7px 0 rgba(0,0,0,.12)}
+.fcard .fg{font-size:clamp(56px,15vw,88px);font-weight:800;line-height:1.3;color:#2fbf71}
+.fcard small{font-size:20px;font-weight:800;color:var(--soft)}
+.fcard .fw{font-size:22px;font-weight:700}
+.fcard:first-child .fg{color:var(--acc)}
+.note{background:var(--sand);color:#2b2140;border-radius:18px;padding:6px 16px;font-size:18px;font-weight:700}
+.wbig{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:30px;padding:8px 30px;box-shadow:0 7px 0 rgba(0,0,0,.12)}
+.wbig .em{font-size:72px}.wbig b{font-size:54px}
+.posb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(94vw,560px)}
+.posb button{background:var(--card);border-radius:22px;font-size:24px;font-weight:800;padding:12px 4px;box-shadow:0 6px 0 rgba(0,0,0,.12);border:4px solid transparent}
+.posb button.right,.scard.right{border-color:var(--ok)}.posb button.wrong{border-color:var(--acc);opacity:.55}
+.scard small{display:block;font-size:20px;color:var(--soft);line-height:1.2}
+</style>
+<section class="scr" id="forms">
+  <div class="bar"><button class="back" data-go="home">→ رجوع</button><h2>أشكال الحرف</h2></div>
+  <p class="sylHead">الحرف بيغيّر شكله: لوحده، وفي أول الكلمة، وفي نصّها، وفي آخرها</p>
+  <div class="tiles" id="fT"></div>
+</section>
+
+<!-- ============ ALBUM ============ -->
+<style>
+#album{background:var(--sand)}
+#album .bar h2{color:#2b2140}
+:root[data-theme=dark] #album .bar h2{color:var(--ink)}
+.albN{padding:0 16px 10px;font-size:20px;font-weight:700}
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;padding:0 16px 28px;max-width:960px}
+.sl{background:var(--card);border-radius:24px;aspect-ratio:.85;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px dashed var(--lock);gap:0}
+.sl.has{border:3px solid var(--gold);box-shadow:0 6px 0 rgba(0,0,0,.1)}
+.sl .se{font-size:48px;line-height:1.2;color:var(--lock);font-weight:800}
+.sl .sc2{font-size:22px;font-weight:800}
+</style>
+<section class="scr" id="album">
+  <div class="bar"><button class="back" data-go="home">→ رجوع</button><h2>ألبوم الملصقات</h2></div>
+  <p class="albN" id="albN"></p>
+  <div class="alb" id="alb"></div>
+</section>
+
+<!-- ============ PARENTS ============ -->
+<style>
+#parent{background:var(--sky2)}
+.pw{padding:0 16px 32px;max-width:760px;display:flex;flex-direction:column;gap:18px}
+.hold{position:relative;overflow:hidden;background:var(--card);border-radius:20px;padding:18px;font-size:20px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.hold i{position:absolute;top:0;bottom:0;left:0;width:0;background:rgba(58,134,255,.25)}
+.box{background:var(--card);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;font-size:17px}
+.box h3{margin:0;font-size:21px}
+.box select{font:inherit;font-size:16px;padding:8px;border-radius:12px;border:2px solid var(--lock);background:var(--sky2);color:var(--ink);min-height:44px}
+.box label{display:flex;align-items:center;gap:10px}
+.box input[type=checkbox]{width:24px;height:24px}
+.box ol{margin:0;padding-inline-start:20px;color:var(--soft);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 4px;text-align:center;border-bottom:1px solid var(--lock)}
+td:first-child{font-size:26px;font-weight:800}
+.warn{background:#ffe1dc;color:#7a1b0e}
+#pp{display:flex;flex-direction:column;gap:18px}#pp[hidden]{display:none}
+</style>
+<section class="scr" id="parent">
+  <div class="bar"><button class="back" data-go="home">→ رجوع</button><h2>للأهل</h2></div>
+  <div class="pw">
+    <button class="hold" id="hold"><i id="holdF"></i><span style="position:relative">اضغط مطوّل ٣ ثواني علشان تفتح الإعدادات</span></button>
+    <div id="pp" hidden>
+      <div class="box">
+        <h3>الصوت</h3>
+        <label for="eSel">مين اللي بيتكلم</label>
+        <select id="eSel"></select>
+        <label for="vSel">صوت الجهاز الأساسي</label>
+        <select id="vSel"></select>
+        <label for="jSel">صوت الكلمات اللي فيها جيم</label>
+        <select id="jSel"></select>
+        <label for="nSel">أسماء الحروف</label>
+        <select id="nSel"><option value="eg">مصري: بيه، تيه، زين</option><option value="sc">زي المدرسة: با، تا، زاي</option></select>
+        <select id="rSel" aria-label="سرعة الكلام"><option value="0.7">كلام بطيء</option><option value="0.85">كلام متوسط</option><option value="1">كلام عادي</option></select>
+        <div class="row" style="justify-content:flex-start"><button class="sec" id="vTest">جرّب: جمل، دا دي دو</button></div>
+        <p id="vInfo" style="font-size:15px;color:var(--soft)"></p>
+        <ol>
+          <li>«صوت Claude» شغال بس لما اللعبة تتفتح من جوّه Claude (التطبيق أو الموقع وإنت مسجّل دخول).</li>
+          <li>صوت الجهاز: لو فيه صوت مصري (ar-EG) اللعبة بتختاره، والكلمات اللي فيها جيم بتتقال بصوت عربي تاني علشان الجيم تطلع معطّشة.</li>
+          <li>أندرويد: الإعدادات ← إمكانية الوصول ← تحويل النص إلى كلام ← محرك Google ← تثبيت بيانات الصوت ← العربية.</li>
+          <li>آيباد: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ونزّل الصوت.</li>
+          <li>أسماء القوائم ممكن تختلف شوية حسب إصدار الجهاز. بعد التثبيت اقفل اللعبة وافتحها تاني.</li>
+        </ol>
+      </div>
+      <div class="box">
+        <h3>التقدّم</h3>
+        <table><thead><tr><th>الحرف</th><th>نجوم</th><th>أخطاء</th><th>مقاطع</th><th>حركات</th><th>أشكال</th></tr></thead><tbody id="stat"></tbody></table>
+        <p style="font-size:14px;color:var(--soft)">التقدّم محفوظ على الجهاز ده بس؛ الآيباد والموبايل كل واحد ليه تقدّمه.</p>
+      </div>
+      <div class="box">
+        <h3>الحروف الجديدة</h3>
+        <label><input type="checkbox" id="allChk"> افتح كل الحروف الجديدة من دلوقتي</label>
+        <p style="font-size:15px;color:var(--soft)">من غير الاختيار ده، أول حرف جديد بيتفتح بعد ما تخلّص ٦ حروف من حروف المدرسة، وبعدها كل حرف بيفتح اللي بعده.</p>
+      </div>
+      <div class="box">
+        <button class="sec warn" id="reset">امسح كل التقدّم</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+/* ---------- data ---------- */
+const SCHOOL=[...'أبتجحخدذرزسشفقمنوي'];
+const NEW=[...'ثصضطظعغكله'];
+const ALL=[...'أبتثجحخدذرزسشصضطظعغفقكلمنهوي'];
+const ORDER=[...SCHOOL,...NEW];
+// letter: [spoken name, [[word, emoji], ...]]
+const D={
+'أ':['ألِف',[['أرنب','🐇'],['أسد','🦁']]],
+'ب':['بَا',[['بطّة','🦆'],['بيت','🏠']]],
+'ت':['تَا',[['تفّاحة','🍎'],['تمساح','🐊']]],
+'ث':['ثَا',[['ثعلب','🦊'],['ثلج','❄️']]],
+'ج':['جيم',[['جمل','🐪'],['جزرة','🥕']]],
+'ح':['حَا',[['حصان','🐎'],['حوت','🐋']]],
+'خ':['خَا',[['خروف','🐑'],['خيار','🥒']]],
+'د':['دال',[['دبّ','🐻'],['ديك','🐓']]],
+'ذ':['ذال',[['ذرة','🌽'],['ذبابة','🪰']]],
+'ر':['رَا',[['ريشة','🪶'],['روبوت','🤖']]],
+'ز':['زاي',[['زرافة','🦒'],['زهرة','🌼']]],
+'س':['سين',[['سمكة','🐟'],['ساعة','⌚']]],
+'ش':['شين',[['شمس','☀️'],['شجرة','🌳']]],
+'ص':['صاد',[['صاروخ','🚀'],['صوص','🐤']]],
+'ض':['ضاد',[['ضفدع','🐸'],['ضوء','💡']]],
+'ط':['طَا',[['طيّارة','✈️'],['طماطم','🍅']]],
+'ظ':['ظَا',[['ظرف','✉️'],['ظبي','🦌']]],
+'ع':['عين',[['عنب','🍇'],['عصفور','🐦']]],
+'غ':['غين',[['غيمة','☁️'],['غوريلا','🦍']]],
+'ف':['فَا',[['فيل','🐘'],['فراولة','🍓']]],
+'ق':['قاف',[['قمر','🌙'],['قطّة','🐈']]],
+'ك':['كاف',[['كرة','⚽'],['كعكة','🎂']]],
+'ل':['لام',[['ليمون','🍋'],['لعبة','🧸']]],
+'م':['ميم',[['موز','🍌'],['مفتاح','🔑']]],
+'ن':['نون',[['نحلة','🐝'],['نجمة','⭐']]],
+'ه':['هَا',[['هديّة','🎁'],['هاتف','📱']]],
+'و':['واو',[['وردة','🌹'],['وجه','🙂']]],
+'ي':['يَا',[['يد','✋'],['يقطين','🎃']]]
+};
+const EGN={'أ':'ألِف','ب':'بيه','ت':'تيه','ث':'ثيه','ج':'جيم','ح':'حا','خ':'خا','د':'دال','ذ':'ذال','ر':'را','ز':'زين','س':'سين','ش':'شين','ص':'صاد','ض':'ضاد','ط':'طا','ظ':'ظا','ع':'عين','غ':'غين','ف':'فا','ق':'قاف','ك':'كاف','ل':'لام','م':'ميم','ن':'نون','ه':'ها','و':'واو','ي':'يا'};
+const nm=c=>S.names==='sc'?D[c][0]:EGN[c];
+const GR=['بتثني','جحخ','دذ','رز','سش','صض','طظ','عغ','فق','كل','هو','مأ'];
+const similar=ch=>{const g=GR.find(g=>g.includes(ch));return g?[...g].filter(c=>c!==ch):[]};
+const SYL=SCHOOL.filter(c=>c!=='أ');
+const V3=[['ا','َا'],['ي','ِي'],['و','ُو']];
+const H3=[['َ','فتحة'],['ِ','كسرة'],['ُ','ضمّة']];
+let smode='long';
+const syl=(c,i,m=smode)=>m==='short'?{t:c+H3[i][0],s:c+H3[i][0],c,i}:{t:c+V3[i][0],s:c+V3[i][1],c,i};
+const mark=i=>smode==='short'?H3[i][0]:V3[i][0];
+const markLbl=i=>smode==='short'?'ـ'+H3[i][0]:V3[i][0];
+const GOOD=['برافو عليكي!','شاطرة!','هايلة!','الله عليكي!','يا سلام عليكي!','عاش يا بطلة!'];
+const TRY=['حاولي تاني','قرّبتي! كمان مرة','لأ مش ده، دوّري كويس'];
+const COLS=['#ff6b57','#ffb703','#2fbf71','#3a86ff','#b46cff','#ff5fa2'];
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers=[];
+const later=(f,ms)=>{timers.push(setTimeout(f,ms))};
+const stopGame=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
+
+/* ---------- state ---------- */
+const KEY='harf-journey-v1';
+let S={st:{},sy:{},hk:{},fm:{},stk:[],voice:'',jvoice:'',eng:'',names:'eg',rate:0.85,all:false};
+const ls=ch=>S.st[ch]||(S.st[ch]={s:0,d:0,m:0});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function unlocked(ch){
+  if(S.all||SCHOOL.includes(ch))return true;
+  const i=NEW.indexOf(ch);
+  if(i===0)return SCHOOL.filter(c=>(S.st[c]||{}).d).length>=6;
+  return !!(S.st[NEW[i-1]]||{}).d;
+}
+
+/* ---------- sound ---------- */
+let AC;
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC}
+function tone(f,t0,d,type='sine',g=.2){const a=ac();if(!a)return;try{const o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(g,a.currentTime+t0);v.gain.exponentialRampToValueAtTime(.001,a.currentTime+t0+d);o.connect(v);v.connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+.05)}catch(e){}}
+const sfx={ok:()=>{tone(660,0,.15);tone(880,.12,.22)},bad:()=>tone(190,0,.28,'triangle',.18),pop:()=>{tone(950,0,.07,'square',.08);tone(520,.03,.12)},win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,i*.13,.3))};
+
+/* ---------- speech ---------- */
+// engines: 'claude' (Claude voice, when the page is opened inside Claude) or 'device' (the device's own voices)
+const SS=window.speechSynthesis;let V=null,JV=null,voices=[],voicesChecked=false,T=null;
+const isEG=v=>/EG/i.test(v.lang)||/egypt|مصر/i.test(v.name);
+function loadVoices(){
+  if(!SS)return;
+  voices=SS.getVoices().filter(v=>/^ar/i.test(v.lang));
+  voices.sort((a,b)=>(isEG(b)?1:0)-(isEG(a)?1:0)||(b.localService?1:0)-(a.localService?1:0));
+  V=voices.find(v=>v.name===S.voice)||voices.find(isEG)||voices[0]||null;
+  // voice for words with ج: a non-Egyptian voice says it معطّشة
+  JV=S.jvoice==='same'?V:(voices.find(v=>v.name===S.jvoice)||voices.find(v=>!isEG(v))||V);
+  if(voices.length||T)$('nov').hidden=true;
+  fillVoices();
+}
+if(SS){loadVoices();try{SS.addEventListener('voiceschanged',loadVoices)}catch(e){SS.onvoiceschanged=loadVoices}}
+try{const CL=window.claude;if(CL&&CL.use)Promise.resolve(CL.use('tts')).then(t=>{if(t){T=t;$('nov').hidden=true;fillVoices()}}).catch(()=>{})}catch(e){}
+setTimeout(()=>{voicesChecked=true;if(!T&&(!SS||!voices.length))$('nov').hidden=false;fillVoices()},2500);
+function engine(){return S.eng==='device'||!T?(SS?'device':''):'claude'}
+// split a line so words with ج go to the ج voice, the rest to the main voice
+function segs(t){
+  if(!JV||!V||JV===V||!/ج/.test(t))return [[t,V]];
+  const out=[];let buf=[];
+  t.split(/\s+/).forEach(w=>{if(/ج/.test(w)){if(buf.length){out.push([buf.join(' '),V]);buf=[]}out.push([w,JV])}else buf.push(w)});
+  if(buf.length)out.push([buf.join(' '),V]);
+  return out;
+}
+let sayId=0;
+function say(parts,cb){
+  const arr=[].concat(parts).filter(Boolean);const id=++sayId;
+  let done=false;const fin=()=>{if(!done){done=true;if(cb&&id===sayId)cb()}};
+  if(cb)later(fin,3500+arr.join('').length*150);
+  if(!arr.length){if(cb)later(fin,600);return}
+  if(engine()==='claude'){
+    try{SS&&SS.cancel()}catch(e){}
+    T.speak(arr.map(text=>({text,language:'ar',rate:Math.max(.7,S.rate)}))).then(fin).catch(e=>{if(e&&e.code==='not_granted'){T=null;S.eng='device';sayDevice(arr,id,fin)}});
+    return;
+  }
+  sayDevice(arr,id,fin);
+}
+function sayDevice(arr,id,fin){
+  if(!SS){fin();return}
+  try{
+    SS.cancel();
+    const list=arr.flatMap(segs);
+    list.forEach(([t,v],i)=>{
+      const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'ar-EG';if(v)u.voice=v;u.rate=S.rate;
+      if(i===list.length-1)u.onend=fin;
+      SS.speak(u);
+    });
+  }catch(e){fin()}
+}
+
+/* ---------- navigation ---------- */
+function show(id){
+  stopGame();try{SS&&SS.cancel()}catch(e){}try{T&&T.stop()}catch(e){}
+  const sec=id==='hk'?'syl':id;
+  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===sec));
+  window.scrollTo(0,0);
+  if(id==='map')renderMap();
+  if(id==='syl')renderSyl('long');
+  if(id==='hk'){renderSyl('short');id='syl'}
+  if(id==='forms')renderForms();
+  if(id==='album')renderAlbum();
+  if(id==='home')renderHome();
+  if(id==='parent')renderParent();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){ac();show(b.dataset.go)}});
+document.addEventListener('pointerdown',()=>ac(),{once:true});
+
+function confetti(){
+  if(RM())return;
+  const f=document.createDocumentFragment();
+  for(let i=0;i<40;i++){const p=document.createElement('i');p.className='cf';p.style.left=Math.random()*100+'vw';p.style.background=pick(COLS);p.style.animationDelay=Math.random()*.4+'s';p.style.animationDuration=1.6+Math.random()*1.2+'s';f.appendChild(p)}
+  document.body.appendChild(f);
+  setTimeout(()=>document.querySelectorAll('.cf').forEach(e=>e.remove()),3300);
+}
+const starsTxt=n=>`<b>${'★'.repeat(n)}</b>${'☆'.repeat(3-n)}`;
+
+/* ---------- home ---------- */
+function renderHome(){$('hStk').textContent='★ '+S.stk.length}
+$('camel').addEventListener('click',()=>{ac();say('أهلًا! أنا جمّول. يلّا نلعب بالحروف');$('camel').animate&&$('camel').animate([{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(0)'}],{duration:500})});
+$('toPar').addEventListener('click',()=>show('parent'));
+
+/* ---------- map ---------- */
+function renderMap(){
+  const tile=c=>{const u=unlocked(c),st=S.st[c]||{};return `<button class="tile ${u?'':'lk'} ${st.d?'dn':''}" data-c="${c}" aria-label="حرف ${nm(c)}"><span class="tl">${c}</span><span class="ts">${u?starsTxt(st.s||0):'🔒'}</span></button>`};
+  $('mS').innerHTML=SCHOOL.map(tile).join('');
+  $('mN').innerHTML=NEW.map(tile).join('');
+  const left=6-SCHOOL.filter(c=>(S.st[c]||{}).d).length;
+  $('mNote').textContent=S.all||unlocked(NEW[0])?'كل حرف تخلّصيه بيفتح اللي بعده':`خلّصي ${left} حروف كمان من حروف المدرسة علشان يتفتح أول حرف جديد`;
+}
+$('map').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const c=t.dataset.c;if(!unlocked(c)){sfx.bad();say('الحرف ده لسه مقفول. خلّصي الحروف اللي قبله الأول');return}openSt(c)});
+
+/* ---------- station ---------- */
+let cur=null,step=0,miss=0;
+const tip=t=>{$('tip').textContent=t};
+const STEPS=[intro,trace,balloons,starts];
+function openSt(ch){cur=ch;step=0;miss=0;show('station');$('stL').textContent=ch;run()}
+function run(){
+  stopGame();
+  $('dots').innerHTML=STEPS.map((_,i)=>`<i class="${i<step?'d':i===step?'c':''}"></i>`).join('');
+  $('play').innerHTML='';
+  STEPS[step]();
+}
+function next(){step++;if(step<STEPS.length)run();else finish()}
+
+function intro(){
+  const [nm,ws]=D[cur];const w=ws[0];
+  tip('دوسي على الحرف واسمعيه');
+  $('play').innerHTML=`<button class="big" id="bigL">${cur}</button><button class="word" id="w0"><span class="em">${w[1]}</span><span>${w[0]}</span></button><button class="go" id="go">يلّا نلعب ◀</button>`;
+  const wig=()=>{const b=$('bigL');b.classList.remove('w');void b.offsetWidth;b.classList.add('w')};
+  say([`ده حرف ${nm}`,`${nm}، زيّ ${w[0]}`]);
+  $('bigL').onclick=()=>{wig();say(nm)};
+  $('w0').onclick=()=>say(w[0]);
+  $('go').onclick=next;
+}
+
+function glyph(c,ch,W){
+  c.direction='rtl';c.textAlign='left';c.textBaseline='alphabetic';
+  c.font='800 100px "Baloo Bhaijaan 2", Tahoma, sans-serif';
+  const m=c.measureText(ch);
+  const L=m.actualBoundingBoxLeft||0,R=m.actualBoundingBoxRight||60,A=m.actualBoundingBoxAscent||80,Dd=m.actualBoundingBoxDescent||10;
+  const k=Math.min(W*.7/Math.max(1,L+R),W*.7/Math.max(1,A+Dd));
+  c.font=`800 ${100*k}px "Baloo Bhaijaan 2", Tahoma, sans-serif`;
+  return [W/2-(R-L)*k/2,W/2+(A-Dd)*k/2];
+}
+async function trace(){
+  const nm=nm(cur);
+  tip('ارسمي الحرف بصباعك فوق الحرف الفاتح');
+  say(`ارسمي حرف ${nm} بصباعك`);
+  $('play').innerHTML=`<div class="pad" id="pad"><canvas id="gc"></canvas><canvas id="cv"></canvas></div><div class="row"><button class="sec" id="clr">امسحي ✖</button><button class="go" id="chk">خلّصت ✔</button></div>`;
+  try{await document.fonts.load('800 100px "Baloo Bhaijaan 2"',cur)}catch(e){}
+  if(!$('pad'))return;
+  const W=$('pad').clientWidth,dpr=Math.min(2,window.devicePixelRatio||1),lw=W*.075;
+  const gc=$('gc'),cv=$('cv');
+  [gc,cv].forEach(c=>{c.width=c.height=Math.round(W*dpr)});
+  const g=gc.getContext('2d');g.scale(dpr,dpr);
+  const [x0,y0]=glyph(g,cur,W);
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+  g.fillStyle=dark?'#46508f':'#e3e9f5';g.fillText(cur,x0,y0);
+  g.setLineDash([6,8]);g.lineWidth=2.5;g.strokeStyle=dark?'#8d97d8':'#9aa6c4';g.strokeText(cur,x0,y0);
+  const x=cv.getContext('2d');x.scale(dpr,dpr);x.lineCap=x.lineJoin='round';x.lineWidth=lw;x.strokeStyle='#ff6b57';
+  let strokes=[],s=null;
+  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height]};
+  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}s=[pt(e)];strokes.push(s);x.beginPath();x.arc(s[0][0],s[0][1],lw/2,0,7);x.fillStyle='#ff6b57';x.fill()};
+  cv.onpointermove=e=>{if(!s)return;const p=pt(e),q=s[s.length-1];s.push(p);x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(p[0],p[1]);x.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>{s=null};
+  const clear=()=>{strokes=[];x.clearRect(0,0,W,W)};
+  $('clr').onclick=clear;
+  $('chk').onclick=()=>{
+    if(!strokes.length){say(`ارسمي حرف ${nm} الأول`);return}
+    const N=150,k=N/W;
+    const mk=f=>{const c=document.createElement('canvas');c.width=c.height=N;const a=c.getContext('2d',{willReadFrequently:true});a.scale(k,k);f(a);return a.getImageData(0,0,N,N).data};
+    const mask=mk(a=>{const [p,q]=glyph(a,cur,W);a.fillStyle='#000';a.fillText(cur,p,q)});
+    const dil=mk(a=>{const [p,q]=glyph(a,cur,W);a.fillStyle=a.strokeStyle='#000';a.lineWidth=lw*1.3;a.lineJoin='round';a.fillText(cur,p,q);a.strokeText(cur,p,q)});
+    const usr=mk(a=>{a.lineCap=a.lineJoin='round';a.lineWidth=lw;a.strokeStyle='#000';a.fillStyle='#000';strokes.forEach(st=>{a.beginPath();a.arc(st[0][0],st[0][1],lw/2,0,7);a.fill();a.beginPath();a.moveTo(st[0][0],st[0][1]);st.forEach(p=>a.lineTo(p[0],p[1]));a.stroke()})});
+    let tot=0,cov=0,up=0,out=0;
+    for(let i=3;i<mask.length;i+=4){const m=mask[i]>100,u=usr[i]>100;if(m)tot++;if(u){up++;if(m)cov++;if(dil[i]<=100)out++}}
+    const ok=tot>0&&cov/tot>=.5&&out/Math.max(1,up)<.4;
+    if(ok){sfx.ok();confetti();say(pick(GOOD));tip('برافو! رسمتيه صح');$('chk').disabled=true;later(next,1500)}
+    else{miss++;sfx.bad();say(pick(TRY));tip(cov/Math.max(1,tot)<.5?'امشي على الحرف كله، من أوله لآخره':'خلّي صباعك جوّه الحرف الفاتح');clear()}
+  };
+}
+
+function balloons(){
+  const nm=nm(cur);let got=0,since=0;const GOAL=6;
+  tip(`فرقعي البالونات اللي عليها ${cur}`);
+  say(`فرقعي البلالين اللي عليها حرف ${nm}`);
+  $('play').innerHTML=`<div class="cnt" id="cnt"></div><div class="sky2" id="ar"></div>`;
+  const ar=$('ar'),upd=()=>{$('cnt').textContent=`🎈 ${got} من ${GOAL}`};upd();
+  const dist=[...similar(cur),...shuf(ALL.filter(c=>c!==cur)).slice(0,5)];
+  const rm=RM();
+  function spawn(){
+    if(!ar.isConnected)return;
+    const H=ar.clientHeight,isT=since>=2||Math.random()<.4,ch=isT?cur:pick(dist);
+    since=isT?0:since+1;
+    const b=document.createElement('button');b.className='bal';b.innerHTML=`<span>${ch}</span>`;
+    b.setAttribute('aria-label',`بالونة حرف ${nm(ch)}`);
+    b.style.setProperty('--c',pick(COLS));b.style.left=(4+Math.random()*(100-4-84/ar.clientWidth*100-4))+'%';
+    const dur=6500+rnd(2500);
+    if(rm){b.style.top=(5+Math.random()*55)+'%'}
+    else{b.style.top=H+'px';b.style.animationDuration=dur+'ms';b.style.setProperty('--d',-(H+170)+'px')}
+    b.addEventListener('pointerdown',e=>{
+      e.preventDefault();if(b.dataset.x)return;
+      if(ch===cur){
+        b.dataset.x=1;b.classList.add('pop');sfx.pop();got++;upd();setTimeout(()=>b.remove(),300);
+        if(got>=GOAL){stopGame();say(pick(GOOD));tip('برافو! فرقعتيهم كلهم');later(next,1400)}
+      }else{
+        miss++;sfx.bad();b.classList.remove('sh');void b.offsetWidth;b.classList.add('sh');say(`ده حرف ${nm(ch)}`);
+      }
+    });
+    ar.appendChild(b);later(()=>b.remove(),rm?3600:dur);
+  }
+  spawn();timers.push(setInterval(spawn,rm?1500:1050));
+}
+
+function starts(){
+  const nm=nm(cur),own=D[cur][1],R=3;let r=0;
+  tip('اختاري الصورة اللي اسمها بيبدأ بالحرف');
+  const word=c=>{const w=pick(D[c][1]);return {t:w[0],e:w[1],c}};
+  function round(){
+    stopGame();
+    const w={t:own[r%own.length][0],e:own[r%own.length][1],c:cur};
+    const opts=shuf([w,...shuf(ALL.filter(c=>c!==cur)).slice(0,2).map(word)]);
+    let lockd=false;
+    $('play').innerHTML=`<div class="q">مين بيبدأ بحرف <b>${cur}</b>؟ <button class="spk" id="rep" aria-label="اسمعي السؤال تاني">🔊</button></div>
+    <div class="opts">${opts.map((o,i)=>`<div class="opt"><button class="pic" data-i="${i}" aria-label="صورة">${o.e}</button><button class="mini" data-s="${i}" aria-label="اسمعي اسم الصورة">🔊</button><span class="lab"></span></div>`).join('')}</div>
+    <div class="cnt">${'⭐'.repeat(r)}${'⚪'.repeat(R-r)}</div>`;
+    const ask=()=>say(`مين اللي بيبدأ بحرف ${nm}؟`);ask();
+    $('rep').onclick=ask;
+    $('play').querySelectorAll('.mini').forEach(b=>b.onclick=()=>say(opts[b.dataset.s].t));
+    $('play').querySelectorAll('.pic').forEach(b=>b.onclick=()=>{
+      if(lockd)return;const o=opts[b.dataset.i];b.parentNode.querySelector('.lab').textContent=o.t;
+      if(o===w){lockd=true;b.classList.add('right');sfx.ok();say([o.t,pick(GOOD)]);r++;later(()=>r<R?round():next(),1900)}
+      else{miss++;b.classList.add('wrong');sfx.bad();say(`لأ، ${o.t} بتبدأ بحرف ${nm(o.c)}`)}
+    });
+  }
+  round();
+}
+
+function finish(){
+  stopGame();
+  const st=ls(cur),s=miss<=2?3:miss<=5?2:1,beforeNew=NEW.filter(unlocked).length;
+  st.d=1;st.s=Math.max(st.s,s);st.m+=miss;
+  let stick='';if(!S.stk.includes(cur)){S.stk.push(cur);stick=D[cur][1][0][1]}
+  save();
+  const opened=NEW.filter(unlocked).length>beforeNew?NEW.filter(unlocked).pop():'';
+  const i=ORDER.indexOf(cur),nx=ORDER.slice(i+1).find(unlocked)||'';
+  $('dots').innerHTML=STEPS.map(()=>'<i class="d"></i>').join('');
+  tip('خلّصتي المحطة!');
+  $('play').innerHTML=`<div class="done"><div class="stars">${'★'.repeat(s)}<span>${'★'.repeat(3-s)}</span></div><h2>برافو! خلّصتي حرف ${cur}</h2>
+  ${stick?`<p class="stk"><span>${stick}</span>ملصق جديد في الألبوم</p>`:''}
+  ${opened?`<p class="stk"><span>🔓</span>اتفتح حرف جديد: ${opened}</p>`:''}
+  <div class="row"><button class="sec" data-go="map">الخريطة</button>${nx?`<button class="go" id="nx">حرف ${nx} ◀</button>`:''}</div></div>`;
+  if(nx)$('nx').onclick=()=>openSt(nx);
+  sfx.win();confetti();
+  say(['برافو!',`خلّصتي حرف ${nm(cur)}`,stick&&'وكسبتي ملصق كمان',opened&&'واتفتح لك حرف كمان']);
+}
+
+/* ---------- syllables ---------- */
+function renderSyl(m){
+  smode=m;const sh=m==='short',st=sh?S.hk:S.sy;
+  $('sylH').textContent=sh?'الحركات':'المقاطع';
+  $('sylP').textContent=sh?'الفتحة والكسرة والضمّة: دَ، دِ، دُ':'اختاري حرف ونلعب بمقاطعه: دا، دي، دو';
+  $('sylT').innerHTML=`<button class="tile mix" data-c=""><span class="tl">🎲 كل الحروف مع بعض</span></button>`+
+    SYL.map(c=>`<button class="tile ${st[c]?'dn':''}" data-c="${c}" aria-label="حرف ${nm(c)}"><span class="tl">${[0,1,2].map(i=>syl(c,i).t).join(' ')}</span><span class="ts">${starsTxt(st[c]||0)}</span></button>`).join('');
+}
+$('sylT').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)sylGame(t.dataset.c)});
+let sl='',sr=0,sm=0;const SR=6;
+const sTip=t=>{$('sTip').textContent=t};
+function sylGame(c){sl=c;sr=0;sm=0;const m=smode;show('sgame');smode=m;$('sgBack').dataset.go=m==='short'?'hk':'syl';$('sgT').textContent=c||'🎲';if(m==='short'&&c)hIntro(c);else sRound()}
+function hIntro(c){
+  sTip('دوسي على كل واحدة واسمعيها');$('sDots').innerHTML='';
+  $('sc').innerHTML=`<div class="scards">${H3.map((h,i)=>`<button class="scard" data-i="${i}">${c+h[0]}<small>${h[1]}</small></button>`).join('')}</div><button class="go" id="hgo">يلّا نلعب ◀</button>`;
+  say(H3.map(h=>`${h[1]}، ${c+h[0]}`));
+  $('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>{const h=H3[b.dataset.i];say([h[1],c+h[0]])});
+  $('hgo').onclick=sRound;
+}
+function sRound(){
+  stopGame();
+  $('sDots').innerHTML=Array.from({length:SR},(_,i)=>`<i class="${i<sr?'d':i===sr?'c':''}"></i>`).join('');
+  const c=sl||pick(SYL),tg=syl(c,rnd(3));
+  (smode==='short'?[sChoose,sBuild,sLong][sr%3]:sr%2===0?sChoose:sBuild)(tg);
+}
+function sOk(tg){sfx.ok();sr++;say([tg.s,pick(GOOD)]);later(()=>sr<SR?sRound():sFinish(),1800)}
+function sLong(tg){
+  sTip('قصيرة ولا طويلة؟ اسمعي كويس');
+  const L2=syl(tg.c,tg.i,'long'),S2=syl(tg.c,tg.i,'short'),t=Math.random()<.5?L2:S2,opts=shuf([L2,S2]);let lockd=false;
+  $('sc').innerHTML=`<div class="q">قصيرة ولا طويلة؟ <button class="spk" id="rep" aria-label="اسمعي تاني">🔊</button></div>
+  <div class="scards" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px">${opts.map((o,i)=>`<button class="scard" data-i="${i}">${o.t}<small>${o===S2?'قصيرة':'طويلة'}</small></button>`).join('')}</div>`;
+  const ask=()=>say(t.s);ask();$('rep').onclick=ask;
+  $('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>{
+    if(lockd)return;const o=opts[b.dataset.i];
+    if(o===t){lockd=true;b.classList.add('right');sOk(t)}
+    else{sm++;sfx.bad();b.classList.add('wrong');say([`ده ${o.s}`,'اسمعي تاني',t.s])}
+  });
+}
+function sChoose(tg){
+  sTip('اسمعي المقطع واختاري الصح');
+  let opts;
+  if(sl||Math.random()<.5)opts=[0,1,2].map(i=>syl(tg.c,i));
+  else{const o=[...new Set([...similar(tg.c).filter(x=>SYL.includes(x)),...shuf(SYL)])].filter(x=>x!==tg.c).slice(0,2);opts=[tg,...o.map(x=>syl(x,tg.i))]}
+  opts=shuf(opts);let lockd=false;
+  $('sc').innerHTML=`<div class="q">اسمعي واختاري <button class="spk" id="rep" aria-label="اسمعي تاني">🔊</button></div>
+  <div class="scards">${opts.map((o,i)=>`<button class="scard" data-i="${i}">${o.t}</button>`).join('')}</div>`;
+  const ask=()=>say(tg.s);ask();$('rep').onclick=ask;
+  $('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>{
+    if(lockd)return;const o=opts[b.dataset.i];
+    if(o.t===tg.t){lockd=true;b.classList.add('right');sOk(tg)}
+    else{sm++;sfx.bad();b.classList.add('wrong');say([`ده ${o.s}`,'اسمعي تاني',tg.s])}
+  });
+}
+function sBuild(tg){
+  sTip(smode==='short'?'ركّبي: اختاري الحرف وبعدين الحركة':'ركّبي المقطع: اختاري الحرف وبعدين المدّ');
+  const lets=shuf([tg.c,...[...new Set([...similar(tg.c).filter(x=>SYL.includes(x)),...shuf(SYL)])].filter(x=>x!==tg.c).slice(0,2)]);
+  let L='',Vi=-1,lockd=false;
+  $('sc').innerHTML=`<div class="q">ركّبي اللي بتسمعيه <button class="spk" id="rep" aria-label="اسمعي تاني">🔊</button></div>
+  <div class="slot" id="slot">؟</div>
+  <span class="lbl">الحرف</span><div class="pick" id="pL">${lets.map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div>
+  <span class="lbl">${smode==='short'?'الحركة':'المدّ'}</span><div class="pick v" id="pV">${[0,1,2].map(i=>`<button data-v="${i}">${markLbl(i)}</button>`).join('')}</div>`;
+  const ask=()=>say(tg.s);ask();$('rep').onclick=ask;
+  const draw=()=>{$('slot').textContent=L?L+(Vi>=0?mark(Vi):''):(Vi>=0?markLbl(Vi):'؟');
+    $('pL').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.c===L));
+    $('pV').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===Vi))};
+  const check=()=>{
+    if(!L||Vi<0||lockd)return;
+    if(L===tg.c&&Vi===tg.i){lockd=true;sOk(tg)}
+    else{sm++;sfx.bad();const made=syl(L,Vi);say([`ده ${made.s}`,'إحنا عايزين',tg.s]);lockd=true;later(()=>{L='';Vi=-1;lockd=false;draw()},2200)}
+  };
+  $('pL').onclick=e=>{const b=e.target.closest('button');if(!b||lockd)return;L=b.dataset.c;say(nm(L));draw();check()};
+  $('pV').onclick=e=>{const b=e.target.closest('button');if(!b||lockd)return;Vi=+b.dataset.v;draw();check()};
+}
+function sFinish(){
+  stopGame();
+  const s=sm<=1?3:sm<=3?2:1;
+  const st=smode==='short'?S.hk:S.sy;if(sl){st[sl]=Math.max(st[sl]||0,s);save()}
+  $('sDots').innerHTML=Array.from({length:SR},()=>'<i class="d"></i>').join('');
+  sTip(smode==='short'?'خلّصتي الحركات!':'خلّصتي المقاطع!');
+  $('sc').innerHTML=`<div class="done"><div class="stars">${'★'.repeat(s)}<span>${'★'.repeat(3-s)}</span></div><h2>برافو! ${smode==='short'?'قرأتي الحركات':'قرأتي المقاطع'}</h2>
+  <div class="row"><button class="sec" data-go="${smode==='short'?'hk':'syl'}">رجوع</button><button class="go" id="again">العبي تاني ◀</button></div></div>`;
+  const m=smode;$('again').onclick=()=>{smode=m;sylGame(sl)};
+  sfx.win();confetti();say(['برافو!','قرأتي المقاطع']);
+}
+
+/* ---------- letter forms ---------- */
+const NJ='اأدذرزو',TW='ـ';
+const forms=c=>NJ.includes(c)?[c,c,TW+c,TW+c]:[c,c+TW,TW+c+TW,TW+c];
+const POS=['لوحده','في الأول','في النص','في الآخر'];
+// words with the letter at the start, middle, end (null when no easy word)
+const FW={
+'أ':[['أرنب','🐇'],['فأر','🐭'],null],'ب':[['بطّة','🦆'],['صبّار','🌵'],['عنب','🍇']],'ت':[['تفّاحة','🍎'],['كتاب','📖'],['بيت','🏠']],
+'ث':[['ثعلب','🦊'],['كمّثرى','🍐'],null],'ج':[['جمل','🐪'],['نجمة','⭐'],['ثلج','❄️']],'ح':[['حصان','🐎'],['نحلة','🐝'],['تمساح','🐊']],
+'خ':[['خروف','🐑'],['نخلة','🌴'],['صاروخ','🚀']],'د':[['دبّ','🐻'],['وردة','🌹'],['قرد','🐒']],'ذ':[['ذرة','🌽'],['حذاء','👞'],null],
+'ر':[['ريشة','🪶'],['فراولة','🍓'],['قمر','🌙']],'ز':[['زرافة','🦒'],['موزة','🍌'],['خبز','🍞']],'س':[['سمكة','🐟'],['مسطرة','📏'],['شمس','☀️']],
+'ش':[['شمس','☀️'],['فراشة','🦋'],['عشّ','🪺']],'ص':[['صاروخ','🚀'],['عصفور','🐦'],['قميص','👕']],'ض':[['ضفدع','🐸'],['بيضة','🥚'],['أرض','🌍']],
+'ط':[['طيّارة','✈️'],['قطّة','🐈'],['خيط','🧵']],'ظ':[['ظرف','✉️'],['نظّارة','👓'],null],'ع':[['عنب','🍇'],['ملعقة','🥄'],['ضفدع','🐸']],
+'غ':[['غيمة','☁️'],['مغناطيس','🧲'],null],'ف':[['فيل','🐘'],['تفّاحة','🍎'],['خروف','🐑']],'ق':[['قمر','🌙'],['بقرة','🐄'],['طبق','🍽️']],
+'ك':[['كرة','⚽'],['مكنسة','🧹'],['سمك','🐟']],'ل':[['ليمون','🍋'],['قلم','✏️'],['فيل','🐘']],'م':[['موز','🍌'],['شمعة','🕯️'],['قلم','✏️']],
+'ن':[['نحلة','🐝'],['عنب','🍇'],['ليمون','🍋']],'ه':[['هديّة','🎁'],['زهرة','🌼'],['وجه','🙂']],'و':[['وردة','🌹'],['حوت','🐋'],['دلو','🪣']],
+'ي':[['يد','✋'],['فيل','🐘'],['كرسي','🪑']]};
+function renderForms(){
+  $('fT').innerHTML=ORDER.map(c=>{const u=unlocked(c),f=forms(c);return `<button class="tile ${u?'':'lk'} ${S.fm[c]?'dn':''}" data-c="${c}" aria-label="أشكال حرف ${nm(c)}"><span class="tl">${u?f.slice(1).join(' '):c}</span><span class="ts">${u?starsTxt(S.fm[c]||0):'🔒'}</span></button>`}).join('');
+}
+$('fT').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const c=t.dataset.c;if(!unlocked(c)){sfx.bad();say('الحرف ده لسه مقفول');return}fGame(c)});
+let fc='',fr=0,fm=0,fq=[];
+function fGame(c){
+  fc=c;fr=0;fm=0;show('sgame');$('sgBack').dataset.go='forms';$('sgT').textContent=c;
+  const where=shuf([1,2,3].filter(p=>FW[c][p-1])).slice(0,3).map(p=>['w',p]);
+  const shapes=shuf(NJ.includes(c)?[1,3,1]:[1,2,3]).map(p=>['s',p]);
+  fq=[...where,...shapes];fIntro();
+}
+const fDots=()=>{$('sDots').innerHTML=fq.map((_,i)=>`<i class="${i<fr?'d':i===fr?'c':''}"></i>`).join('')};
+function fIntro(){
+  const c=fc,f=forms(c);$('sDots').innerHTML='';
+  sTip('شوفي الحرف بيتغيّر إزاي. دوسي على كل شكل');
+  $('sc').innerHTML=`<div class="fgrid">${[0,1,2,3].map(i=>{const w=i?FW[c][i-1]:null;return `<button class="fcard" data-i="${i}"><span class="fg">${f[i]}</span><small>${POS[i]}</small>${w?`<span class="fw">${w[1]} ${w[0]}</span>`:''}</button>`}).join('')}</div>
+  ${NJ.includes(c)?'<p class="note">الحرف ده مش بيمسك في الحرف اللي بعده</p>':''}<button class="go" id="fgo">يلّا نلعب ◀</button>`;
+  say([`حرف ${nm(c)} بيغيّر شكله`,'دوسي على كل شكل واسمعي']);
+  $('sc').querySelectorAll('.fcard').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,w=i?FW[c][i-1]:null;say([`${nm(c)} ${POS[i]}`,w&&w[0]])});
+  $('fgo').onclick=fNext;
+}
+function fNext(){stopGame();if(fr>=fq.length)return fFinish();fDots();const [k,p]=fq[fr];(k==='w'?fWhere:fShape)(p)}
+function fOk(b){sfx.ok();b.classList.add('right');fr++;say(pick(GOOD));later(fNext,1600)}
+function fWhere(p){
+  const c=fc,w=FW[c][p-1];let lockd=false;
+  sTip(`حرف ${c} فين في الكلمة؟`);
+  $('sc').innerHTML=`<div class="q">حرف <b>${c}</b> فين في الكلمة؟ <button class="spk" id="rep" aria-label="اسمعي تاني">🔊</button></div>
+  <div class="wbig"><span class="em">${w[1]}</span><b>${w[0]}</b></div>
+  <div class="posb">${[1,2,3].map(i=>`<button data-p="${i}">${POS[i]}</button>`).join('')}</div>`;
+  const ask=()=>say([w[0],`حرف ${nm(c)} فين؟ في الأول، ولا في النص، ولا في الآخر؟`]);ask();$('rep').onclick=ask;
+  $('sc').querySelectorAll('.posb button').forEach(b=>b.onclick=()=>{
+    if(lockd)return;
+    if(+b.dataset.p===p){lockd=true;fOk(b)}else{fm++;sfx.bad();b.classList.add('wrong');say([pick(TRY),w[0]])}
+  });
+}
+function fShape(p){
+  const c=fc,f=forms(c);let lockd=false;
+  const ps=NJ.includes(c)?[1,3]:[1,2,3],opts=shuf(ps);
+  sTip(`اختاري شكل ${c} ${POS[p]}`);
+  $('sc').innerHTML=`<div class="q">شكل <b>${c}</b> ${POS[p]} الكلمة؟ <button class="spk" id="rep" aria-label="اسمعي تاني">🔊</button></div>
+  <div class="scards" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))">${opts.map(i=>`<button class="scard" data-p="${i}">${f[i]}</button>`).join('')}</div>`;
+  const ask=()=>say(`شكل حرف ${nm(c)} ${POS[p]} الكلمة، أنهي واحد؟`);ask();$('rep').onclick=ask;
+  $('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>{
+    if(lockd)return;
+    if(+b.dataset.p===p||f[+b.dataset.p]===f[p]){lockd=true;fOk(b)}else{fm++;sfx.bad();b.classList.add('wrong');say(pick(TRY))}
+  });
+}
+function fFinish(){
+  const s=fm<=1?3:fm<=3?2:1;S.fm[fc]=Math.max(S.fm[fc]||0,s);save();
+  $('sDots').innerHTML=fq.map(()=>'<i class="d"></i>').join('');sTip('خلّصتي أشكال الحرف!');
+  const i=ORDER.indexOf(fc),nx=ORDER.slice(i+1).find(unlocked)||'';
+  $('sc').innerHTML=`<div class="done"><div class="stars">${'★'.repeat(s)}<span>${'★'.repeat(3-s)}</span></div><h2>برافو! عرفتي أشكال حرف ${fc}</h2>
+  <div class="row"><button class="sec" data-go="forms">رجوع</button>${nx?`<button class="go" id="fnx">حرف ${nx} ◀</button>`:''}</div></div>`;
+  if(nx)$('fnx').onclick=()=>fGame(nx);
+  sfx.win();confetti();say(['برافو!',`عرفتي أشكال حرف ${nm(fc)}`]);
+}
+
+/* ---------- album ---------- */
+function renderAlbum(){
+  $('albN').textContent=`جمعتي ${S.stk.length} ملصق من ${ALL.length}`;
+  $('alb').innerHTML=ALL.map(c=>{const h=S.stk.includes(c);return `<button class="sl ${h?'has':''}" data-c="${c}" aria-label="ملصق حرف ${nm(c)}"><span class="se">${h?D[c][1][0][1]:'؟'}</span><span class="sc2">${c}</span></button>`}).join('');
+}
+$('alb').addEventListener('click',e=>{const b=e.target.closest('.sl');if(!b)return;const c=b.dataset.c;if(S.stk.includes(c))say(`${D[c][1][0][0]}، حرف ${nm(c)}`);else say(`لسه، خلّصي حرف ${nm(c)} علشان تاخدي الملصق ده`)});
+
+/* ---------- parents ---------- */
+function fillVoices(){
+  const vs=$('vSel');if(!vs)return;
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const opt=(v,sel)=>`<option value="${esc(v.name)}" ${sel&&v.name===sel.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})${isEG(v)?' ⭐ مصري':''}</option>`;
+  $('eSel').innerHTML=(T?`<option value="claude" ${engine()==='claude'?'selected':''}>صوت Claude</option>`:'')+`<option value="device" ${engine()==='device'?'selected':''}>صوت الجهاز</option>`;
+  vs.innerHTML=voices.length?voices.map(v=>opt(v,V)).join(''):'<option>مفيش صوت عربي على الجهاز</option>';
+  $('jSel').innerHTML=voices.length?`<option value="same" ${JV===V?'selected':''}>نفس الصوت الأساسي</option>`+voices.map(v=>opt(v,JV===V?null:JV)).join(''):'<option>—</option>';
+  $('nSel').value=S.names==='sc'?'sc':'eg';
+  const eg=voices.some(isEG);
+  $('vInfo').textContent=(T?'صوت Claude متاح هنا. ':'صوت Claude مش متاح هنا. ')+(!SS?'المتصفح ده مش بيدعم أصوات الجهاز.':voices.length?`الجهاز فيه ${voices.length} صوت عربي، ${eg?'منهم صوت مصري.':'ومفيش منهم صوت مصري.'}`:(voicesChecked?'مفيش صوت عربي على الجهاز.':'بندوّر على الأصوات…'));
+}
+$('eSel').addEventListener('change',e=>{S.eng=e.target.value;save();fillVoices()});
+$('vSel').addEventListener('change',e=>{S.voice=e.target.value;save();loadVoices()});
+$('jSel').addEventListener('change',e=>{S.jvoice=e.target.value;save();loadVoices()});
+$('nSel').addEventListener('change',e=>{S.names=e.target.value;save()});
+$('rSel').addEventListener('change',e=>{S.rate=+e.target.value;save()});
+$('vTest').addEventListener('click',()=>say(['أهلًا يا شاطرة، يلّا نلعب','جمل، جيم','دَا، دِي، دُو']));
+$('allChk').addEventListener('change',e=>{S.all=e.target.checked;save()});
+let rs=0;
+$('reset').addEventListener('click',()=>{
+  if(!rs){rs=1;$('reset').textContent='متأكد؟ دوس تاني علشان تمسح';setTimeout(()=>{rs=0;$('reset').textContent='امسح كل التقدّم'},4000);return}
+  S.st={};S.sy={};S.hk={};S.fm={};S.stk=[];S.all=false;save();rs=0;$('reset').textContent='اتمسح ✔';renderParent();
+});
+let hT=null,hS=0;
+const hold=$('hold');
+hold.addEventListener('pointerdown',e=>{e.preventDefault();hS=performance.now();const tick=()=>{const p=Math.min(1,(performance.now()-hS)/3000);$('holdF').style.width=p*100+'%';if(p>=1){$('pp').hidden=false;hold.hidden=true;renderParent()}else hT=requestAnimationFrame(tick)};hT=requestAnimationFrame(tick)});
+['pointerup','pointerleave','pointercancel'].forEach(t=>hold.addEventListener(t,()=>{cancelAnimationFrame(hT);if(!hold.hidden)$('holdF').style.width='0'}));
+hold.addEventListener('contextmenu',e=>e.preventDefault());
+function renderParent(){
+  if($('pp').hidden){hold.hidden=false;$('holdF').style.width='0'}
+  fillVoices();
+  $('rSel').value=String(S.rate);
+  $('allChk').checked=!!S.all;
+  $('stat').innerHTML=ORDER.map(c=>{const s=S.st[c];return `<tr><td>${c}</td><td>${s&&s.d?'★'.repeat(s.s):'—'}</td><td>${s&&s.d?s.m:'—'}</td><td>${SYL.includes(c)?(S.sy[c]?'★'.repeat(S.sy[c]):'—'):''}</td><td>${SYL.includes(c)?(S.hk[c]?'★'.repeat(S.hk[c]):'—'):''}</td><td>${S.fm[c]?'★'.repeat(S.fm[c]):'—'}</td></tr>`}).join('');
+}
+
+/* ---------- boot ---------- */
+function start(d){
+  let j=null;try{j=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  Object.assign(S,j||(d&&d.st?d:{}));S.hk=S.hk||{};S.fm=S.fm||{};
+  if(![0.7,0.85,1].includes(S.rate))S.rate=0.85;
+  loadVoices();renderHome();
+}
+const HOT=window.claude&&window.claude.hot;
+if(HOT&&HOT.snapshot)HOT.snapshot(()=>S);
+if(HOT&&HOT.ready)HOT.ready(start);else start((HOT&&HOT.data)||{});
+}
+</script>
+</body>
+</html>
