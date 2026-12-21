@@ -74,7 +74,7 @@ h1,h2,p{margin:0}
     <g fill="none" stroke="#3a86ff" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M330 110q10-10 20 0q10-10 20 0"/><path d="M380 140q8-8 16 0q8-8 16 0"/></g>
   </svg>
   <div class="hero">
-    <p class="bub" id="hb">أهلًا! أنا جمّول. يلّا نلعب بالحروف</p>
+    <p class="bub" id="hb">مرحبًا! أنا جمّول. هيّا نلعب بالحروف</p>
     <svg id="camel" viewBox="0 0 260 210" role="img" aria-label="جمّول الجمل">
       <ellipse cx="130" cy="200" rx="100" ry="9" fill="rgba(0,0,0,.12)"/>
       <path d="M196 112 q30 10 26 44" stroke="#b9772f" stroke-width="7" fill="none" stroke-linecap="round"/>
@@ -104,7 +104,7 @@ h1,h2,p{margin:0}
     <button class="mb" data-go="forms"><span class="g">بـ ـبـ ـب</span><span class="t">أشكال الحرف</span></button>
     <button class="mb" data-go="album"><span class="g" id="hStk">★ 0</span><span class="t">ألبومي</span></button>
   </div>
-  <p class="nov" id="nov" hidden>مفيش صوت عربي على الجهاز ده، فاللعبة مش هتتكلم. الطريقة في شاشة «للأهل».</p>
+  <p class="nov" id="nov" hidden>مفيش صوت عربي على الجهاز ده، فاللعبة مش هتتكلم. أندرويد: الإعدادات ← ابحث عن «تحويل النص إلى كلام» ← اختار محرك Google ← ⚙ ← تثبيت بيانات الصوت ← العربية. بعدها اقفل Chrome وافتحه تاني. التفاصيل في «للأهل».</p>
 </section>
 
 <!-- ============ MAP ============ -->
@@ -280,14 +280,14 @@ td:first-child{font-size:26px;font-weight:800}
         <label for="jSel">صوت الكلمات اللي فيها جيم</label>
         <select id="jSel"></select>
         <label for="nSel">أسماء الحروف</label>
-        <select id="nSel"><option value="eg">مصري: بيه، تيه، زين</option><option value="sc">زي المدرسة: با، تا، زاي</option></select>
+        <select id="nSel"><option value="fs">فصحى: باء، تاء، زاي</option><option value="sc">زي المدرسة: با، تا، زاي</option></select>
         <select id="rSel" aria-label="سرعة الكلام"><option value="0.7">كلام بطيء</option><option value="0.85">كلام متوسط</option><option value="1">كلام عادي</option></select>
         <div class="row" style="justify-content:flex-start"><button class="sec" id="vTest">جرّب: جمل، دا دي دو</button></div>
         <p id="vInfo" style="font-size:15px;color:var(--soft)"></p>
         <ol>
           <li>«صوت Claude» شغال بس لما اللعبة تتفتح من جوّه Claude (التطبيق أو الموقع وإنت مسجّل دخول).</li>
-          <li>صوت الجهاز: لو فيه صوت مصري (ar-EG) اللعبة بتختاره، والكلمات اللي فيها جيم بتتقال بصوت عربي تاني علشان الجيم تطلع معطّشة.</li>
-          <li>أندرويد: الإعدادات ← إمكانية الوصول ← تحويل النص إلى كلام ← محرك Google ← تثبيت بيانات الصوت ← العربية.</li>
+          <li>اللعبة بتتكلم فصحى، وبتفضّل صوت عربي غير المصري علشان الجيم تطلع معطّشة. لو الصوت روبوتي، نزّل النسخة المحسّنة (Enhanced) من نفس الصوت.</li>
+          <li>أندرويد: الإعدادات ← ابحث عن «تحويل النص إلى كلام» ← المحرك المفضّل: خدمات Google للكلام ← ⚙ ← تثبيت بيانات الصوت ← العربية. لو الموبايل سامسونج والمحرك Samsung، غيّره لـ Google.</li>
           <li>آيباد: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ونزّل الصوت.</li>
           <li>أسماء القوائم ممكن تختلف شوية حسب إصدار الجهاز. بعد التثبيت اقفل اللعبة وافتحها تاني.</li>
         </ol>
@@ -348,8 +348,10 @@ const D={
 'و':['واو',[['وردة','🌹'],['وجه','🙂']]],
 'ي':['يَا',[['يد','✋'],['يقطين','🎃']]]
 };
-const EGN={'أ':'ألِف','ب':'بيه','ت':'تيه','ث':'ثيه','ج':'جيم','ح':'حا','خ':'خا','د':'دال','ذ':'ذال','ر':'را','ز':'زين','س':'سين','ش':'شين','ص':'صاد','ض':'ضاد','ط':'طا','ظ':'ظا','ع':'عين','غ':'غين','ف':'فا','ق':'قاف','ك':'كاف','ل':'لام','م':'ميم','ن':'نون','ه':'ها','و':'واو','ي':'يا'};
-const nm=c=>S.names==='sc'?D[c][0]:EGN[c];
+const FSN={'أ':'ألف','ب':'باء','ت':'تاء','ث':'ثاء','ج':'جيم','ح':'حاء','خ':'خاء','د':'دال','ذ':'ذال','ر':'راء','ز':'زاي','س':'سين','ش':'شين','ص':'صاد','ض':'ضاد','ط':'طاء','ظ':'ظاء','ع':'عين','غ':'غين','ف':'فاء','ق':'قاف','ك':'كاف','ل':'لام','م':'ميم','ن':'نون','ه':'هاء','و':'واو','ي':'ياء'};
+const nm=c=>S.names==='sc'?D[c][0]:FSN[c];
+// "حرف الباء" in fusha; "حرف با" with the school names
+const al=c=>S.names==='sc'?D[c][0]:'ال'+FSN[c];
 const GR=['بتثني','جحخ','دذ','رز','سش','صض','طظ','عغ','فق','كل','هو','مأ'];
 const similar=ch=>{const g=GR.find(g=>g.includes(ch));return g?[...g].filter(c=>c!==ch):[]};
 const SYL=SCHOOL.filter(c=>c!=='أ');
@@ -359,8 +361,8 @@ let smode='long';
 const syl=(c,i,m=smode)=>m==='short'?{t:c+H3[i][0],s:c+H3[i][0],c,i}:{t:c+V3[i][0],s:c+V3[i][1],c,i};
 const mark=i=>smode==='short'?H3[i][0]:V3[i][0];
 const markLbl=i=>smode==='short'?'ـ'+H3[i][0]:V3[i][0];
-const GOOD=['برافو عليكي!','شاطرة!','هايلة!','الله عليكي!','يا سلام عليكي!','عاش يا بطلة!'];
-const TRY=['حاولي تاني','قرّبتي! كمان مرة','لأ مش ده، دوّري كويس'];
+const GOOD=['أحسنتِ!','ممتاز!','رائع!','أحسنتِ يا بطلة!','عمل جميل!','أنتِ ذكية!'];
+const TRY=['حاولي مرة أخرى','اقتربتِ! حاولي مرة أخرى','ليس هذا، ابحثي جيدًا'];
 const COLS=['#ff6b57','#ffb703','#2fbf71','#3a86ff','#b46cff','#ff5fa2'];
 
 /* ---------- helpers ---------- */
@@ -374,7 +376,7 @@ const stopGame=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers
 
 /* ---------- state ---------- */
 const KEY='harf-journey-v1';
-let S={st:{},sy:{},hk:{},fm:{},stk:[],voice:'',jvoice:'',eng:'',names:'eg',rate:0.85,all:false};
+let S={st:{},sy:{},hk:{},fm:{},stk:[],voice:'',jvoice:'',eng:'',names:'fs',rate:0.85,all:false};
 const ls=ch=>S.st[ch]||(S.st[ch]={s:0,d:0,m:0});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function unlocked(ch){
@@ -397,8 +399,8 @@ const isEG=v=>/EG/i.test(v.lang)||/egypt|مصر/i.test(v.name);
 function loadVoices(){
   if(!SS)return;
   voices=SS.getVoices().filter(v=>/^ar/i.test(v.lang));
-  voices.sort((a,b)=>(isEG(b)?1:0)-(isEG(a)?1:0)||(b.localService?1:0)-(a.localService?1:0));
-  V=voices.find(v=>v.name===S.voice)||voices.find(isEG)||voices[0]||null;
+  voices.sort((a,b)=>(isEG(a)?1:0)-(isEG(b)?1:0)||(b.localService?1:0)-(a.localService?1:0));
+  V=voices.find(v=>v.name===S.voice)||voices[0]||null;
   // voice for words with ج: a non-Egyptian voice says it معطّشة
   JV=S.jvoice==='same'?V:(voices.find(v=>v.name===S.jvoice)||voices.find(v=>!isEG(v))||V);
   if(voices.length||T)$('nov').hidden=true;
@@ -483,7 +485,7 @@ const starsTxt=n=>`<b>${'★'.repeat(n)}</b>${'☆'.repeat(3-n)}`;
 
 /* ---------- home ---------- */
 function renderHome(){$('hStk').textContent='★ '+S.stk.length}
-$('camel').addEventListener('click',()=>{ac();say('أهلًا! أنا جمّول. يلّا نلعب بالحروف');$('camel').animate&&$('camel').animate([{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(0)'}],{duration:500})});
+$('camel').addEventListener('click',()=>{ac();say('مرحبًا! أنا جمّول. هيّا نلعب بالحروف');$('camel').animate&&$('camel').animate([{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'rotate(0)'}],{duration:500})});
 $('toPar').addEventListener('click',()=>show('parent'));
 
 /* ---------- map ---------- */
@@ -494,7 +496,7 @@ function renderMap(){
   const left=6-SCHOOL.filter(c=>(S.st[c]||{}).d).length;
   $('mNote').textContent=S.all||unlocked(NEW[0])?'كل حرف تخلّصيه بيفتح اللي بعده':`خلّصي ${left} حروف كمان من حروف المدرسة علشان يتفتح أول حرف جديد`;
 }
-$('map').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const c=t.dataset.c;if(!unlocked(c)){sfx.bad();say('الحرف ده لسه مقفول. خلّصي الحروف اللي قبله الأول');return}openSt(c)});
+$('map').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const c=t.dataset.c;if(!unlocked(c)){sfx.bad();say('هذا الحرف مقفل. أنهي الحروف التي قبله أولًا');return}openSt(c)});
 
 /* ---------- station ---------- */
 let cur=null,step=0,miss=0;
@@ -514,7 +516,7 @@ function intro(){
   tip('دوسي على الحرف واسمعيه');
   $('play').innerHTML=`<button class="big" id="bigL">${cur}</button><button class="word" id="w0"><span class="em">${w[1]}</span><span>${w[0]}</span></button><button class="go" id="go">يلّا نلعب ◀</button>`;
   const wig=()=>{const b=$('bigL');b.classList.remove('w');void b.offsetWidth;b.classList.add('w')};
-  say([`ده حرف ${ln}`,`${ln}، زيّ ${w[0]}`]);
+  say([`هذا حرفُ ${al(cur)}`,`${ln}، كما في كلمة ${w[0]}`]);
   $('bigL').onclick=()=>{wig();say(ln)};
   $('w0').onclick=()=>say(w[0]);
   $('go').onclick=next;
@@ -532,7 +534,7 @@ function glyph(c,ch,W){
 async function trace(){
   const ln=nm(cur);
   tip('ارسمي الحرف بصباعك فوق الحرف الفاتح');
-  say(`ارسمي حرف ${ln} بصباعك`);
+  say(`ارسمي حرفَ ${al(cur)} بإصبعك`);
   $('play').innerHTML=`<div class="pad" id="pad"><canvas id="gc"></canvas><canvas id="cv"></canvas></div><div class="row"><button class="sec" id="clr">امسحي ✖</button><button class="go" id="chk">خلّصت ✔</button></div>`;
   try{await document.fonts.load('800 100px "Baloo Bhaijaan 2"',cur)}catch(e){}
   if(!$('pad'))return;
@@ -553,7 +555,7 @@ async function trace(){
   const clear=()=>{strokes=[];x.clearRect(0,0,W,W)};
   $('clr').onclick=clear;
   $('chk').onclick=()=>{
-    if(!strokes.length){say(`ارسمي حرف ${ln} الأول`);return}
+    if(!strokes.length){say(`ارسمي حرفَ ${al(cur)} أولًا`);return}
     const N=150,k=N/W;
     const mk=f=>{const c=document.createElement('canvas');c.width=c.height=N;const a=c.getContext('2d',{willReadFrequently:true});a.scale(k,k);f(a);return a.getImageData(0,0,N,N).data};
     const mask=mk(a=>{const [p,q]=glyph(a,cur,W);a.fillStyle='#000';a.fillText(cur,p,q)});
@@ -570,7 +572,7 @@ async function trace(){
 function balloons(){
   const ln=nm(cur);let got=0,since=0;const GOAL=6;
   tip(`فرقعي البالونات اللي عليها ${cur}`);
-  say(`فرقعي البلالين اللي عليها حرف ${ln}`);
+  say(`فرقعي البالونات التي عليها حرفُ ${al(cur)}`);
   $('play').innerHTML=`<div class="cnt" id="cnt"></div><div class="sky2" id="ar"></div>`;
   const ar=$('ar'),upd=()=>{$('cnt').textContent=`🎈 ${got} من ${GOAL}`};upd();
   const dist=[...similar(cur),...shuf(ALL.filter(c=>c!==cur)).slice(0,5)];
@@ -591,7 +593,7 @@ function balloons(){
         b.dataset.x=1;b.classList.add('pop');sfx.pop();got++;upd();setTimeout(()=>b.remove(),300);
         if(got>=GOAL){stopGame();say(pick(GOOD));tip('برافو! فرقعتيهم كلهم');later(next,1400)}
       }else{
-        miss++;sfx.bad();b.classList.remove('sh');void b.offsetWidth;b.classList.add('sh');say(`ده حرف ${nm(ch)}`);
+        miss++;sfx.bad();b.classList.remove('sh');void b.offsetWidth;b.classList.add('sh');say(`هذا حرفُ ${al(ch)}`);
       }
     });
     ar.appendChild(b);later(()=>b.remove(),rm?3600:dur);
@@ -611,13 +613,13 @@ function starts(){
     $('play').innerHTML=`<div class="q">مين بيبدأ بحرف <b>${cur}</b>؟ <button class="spk" id="rep" aria-label="اسمعي السؤال تاني">🔊</button></div>
     <div class="opts">${opts.map((o,i)=>`<div class="opt"><button class="pic" data-i="${i}" aria-label="صورة">${o.e}</button><button class="mini" data-s="${i}" aria-label="اسمعي اسم الصورة">🔊</button><span class="lab"></span></div>`).join('')}</div>
     <div class="cnt">${'⭐'.repeat(r)}${'⚪'.repeat(R-r)}</div>`;
-    const ask=()=>say(`مين اللي بيبدأ بحرف ${ln}؟`);ask();
+    const ask=()=>say(`أيُّ صورةٍ تبدأ بحرفِ ${al(cur)}؟`);ask();
     $('rep').onclick=ask;
     $('play').querySelectorAll('.mini').forEach(b=>b.onclick=()=>say(opts[b.dataset.s].t));
     $('play').querySelectorAll('.pic').forEach(b=>b.onclick=()=>{
       if(lockd)return;const o=opts[b.dataset.i];b.parentNode.querySelector('.lab').textContent=o.t;
       if(o===w){lockd=true;b.classList.add('right');sfx.ok();say([o.t,pick(GOOD)]);r++;later(()=>r<R?round():next(),1900)}
-      else{miss++;b.classList.add('wrong');sfx.bad();say(`لأ، ${o.t} بتبدأ بحرف ${nm(o.c)}`)}
+      else{miss++;b.classList.add('wrong');sfx.bad();say(`لا، كلمة ${o.t} تبدأ بحرفِ ${al(o.c)}`)}
     });
   }
   round();
@@ -639,7 +641,7 @@ function finish(){
   <div class="row"><button class="sec" data-go="map">الخريطة</button>${nx?`<button class="go" id="nx">حرف ${nx} ◀</button>`:''}</div></div>`;
   if(nx)$('nx').onclick=()=>openSt(nx);
   sfx.win();confetti();
-  say(['برافو!',`خلّصتي حرف ${nm(cur)}`,stick&&'وكسبتي ملصق كمان',opened&&'واتفتح لك حرف كمان']);
+  say(['أحسنتِ!',`أنهيتِ حرفَ ${al(cur)}`,stick&&'وربحتِ ملصقًا جديدًا',opened&&'وفُتح لكِ حرفٌ جديد']);
 }
 
 /* ---------- syllables ---------- */
@@ -677,7 +679,7 @@ function sLong(tg){
   $('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>{
     if(lockd)return;const o=opts[b.dataset.i];
     if(o===t){lockd=true;b.classList.add('right');sOk(t)}
-    else{sm++;sfx.bad();b.classList.add('wrong');say([`ده ${o.s}`,'اسمعي تاني',t.s])}
+    else{sm++;sfx.bad();b.classList.add('wrong');say([`هذا ${o.s}`,'استمعي مرة أخرى',t.s])}
   });
 }
 function sChoose(tg){
@@ -692,7 +694,7 @@ function sChoose(tg){
   $('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>{
     if(lockd)return;const o=opts[b.dataset.i];
     if(o.t===tg.t){lockd=true;b.classList.add('right');sOk(tg)}
-    else{sm++;sfx.bad();b.classList.add('wrong');say([`ده ${o.s}`,'اسمعي تاني',tg.s])}
+    else{sm++;sfx.bad();b.classList.add('wrong');say([`هذا ${o.s}`,'استمعي مرة أخرى',tg.s])}
   });
 }
 function sBuild(tg){
@@ -710,7 +712,7 @@ function sBuild(tg){
   const check=()=>{
     if(!L||Vi<0||lockd)return;
     if(L===tg.c&&Vi===tg.i){lockd=true;sOk(tg)}
-    else{sm++;sfx.bad();const made=syl(L,Vi);say([`ده ${made.s}`,'إحنا عايزين',tg.s]);lockd=true;later(()=>{L='';Vi=-1;lockd=false;draw()},2200)}
+    else{sm++;sfx.bad();const made=syl(L,Vi);say([`هذا ${made.s}`,'نريد',tg.s]);lockd=true;later(()=>{L='';Vi=-1;lockd=false;draw()},2200)}
   };
   $('pL').onclick=e=>{const b=e.target.closest('button');if(!b||lockd)return;L=b.dataset.c;say(nm(L));draw();check()};
   $('pV').onclick=e=>{const b=e.target.closest('button');if(!b||lockd)return;Vi=+b.dataset.v;draw();check()};
@@ -724,13 +726,14 @@ function sFinish(){
   $('sc').innerHTML=`<div class="done"><div class="stars">${'★'.repeat(s)}<span>${'★'.repeat(3-s)}</span></div><h2>برافو! ${smode==='short'?'قرأتي الحركات':'قرأتي المقاطع'}</h2>
   <div class="row"><button class="sec" data-go="${smode==='short'?'hk':'syl'}">رجوع</button><button class="go" id="again">العبي تاني ◀</button></div></div>`;
   const m=smode;$('again').onclick=()=>{smode=m;sylGame(sl)};
-  sfx.win();confetti();say(['برافو!','قرأتي المقاطع']);
+  sfx.win();confetti();say(['أحسنتِ!',smode==='short'?'قرأتِ الحركات':'قرأتِ المقاطع']);
 }
 
 /* ---------- letter forms ---------- */
 const NJ='اأدذرزو',TW='ـ';
 const forms=c=>NJ.includes(c)?[c,c,TW+c,TW+c]:[c,c+TW,TW+c+TW,TW+c];
 const POS=['لوحده','في الأول','في النص','في الآخر'];
+const POSQ=['منفصلًا','في أول الكلمة','في وسط الكلمة','في آخر الكلمة'];
 // words with the letter at the start, middle, end (null when no easy word)
 const FW={
 'أ':[['أرنب','🐇'],['فأر','🐭'],null],'ب':[['بطّة','🦆'],['صبّار','🌵'],['عنب','🍇']],'ت':[['تفّاحة','🍎'],['كتاب','📖'],['بيت','🏠']],
@@ -746,7 +749,7 @@ const FW={
 function renderForms(){
   $('fT').innerHTML=ORDER.map(c=>{const u=unlocked(c),f=forms(c);return `<button class="tile ${u?'':'lk'} ${S.fm[c]?'dn':''}" data-c="${c}" aria-label="أشكال حرف ${nm(c)}"><span class="tl">${u?f.slice(1).join(' '):c}</span><span class="ts">${u?starsTxt(S.fm[c]||0):'🔒'}</span></button>`}).join('');
 }
-$('fT').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const c=t.dataset.c;if(!unlocked(c)){sfx.bad();say('الحرف ده لسه مقفول');return}fGame(c)});
+$('fT').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const c=t.dataset.c;if(!unlocked(c)){sfx.bad();say('هذا الحرف مقفل');return}fGame(c)});
 let fc='',fr=0,fm=0,fq=[];
 function fGame(c){
   fc=c;fr=0;fm=0;show('sgame');$('sgBack').dataset.go='forms';$('sgT').textContent=c;
@@ -760,8 +763,8 @@ function fIntro(){
   sTip('شوفي الحرف بيتغيّر إزاي. دوسي على كل شكل');
   $('sc').innerHTML=`<div class="fgrid">${[0,1,2,3].map(i=>{const w=i?FW[c][i-1]:null;return `<button class="fcard" data-i="${i}"><span class="fg">${f[i]}</span><small>${POS[i]}</small>${w?`<span class="fw">${w[1]} ${w[0]}</span>`:''}</button>`}).join('')}</div>
   ${NJ.includes(c)?'<p class="note">الحرف ده مش بيمسك في الحرف اللي بعده</p>':''}<button class="go" id="fgo">يلّا نلعب ◀</button>`;
-  say([`حرف ${nm(c)} بيغيّر شكله`,'دوسي على كل شكل واسمعي']);
-  $('sc').querySelectorAll('.fcard').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,w=i?FW[c][i-1]:null;say([`${nm(c)} ${POS[i]}`,w&&w[0]])});
+  say([`حرفُ ${al(c)} يتغيّر شكلُه`,'اضغطي على كل شكل واستمعي']);
+  $('sc').querySelectorAll('.fcard').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,w=i?FW[c][i-1]:null;say([`${nm(c)} ${POSQ[i]}`,w&&w[0]])});
   $('fgo').onclick=fNext;
 }
 function fNext(){stopGame();if(fr>=fq.length)return fFinish();fDots();const [k,p]=fq[fr];(k==='w'?fWhere:fShape)(p)}
@@ -772,7 +775,7 @@ function fWhere(p){
   $('sc').innerHTML=`<div class="q">حرف <b>${c}</b> فين في الكلمة؟ <button class="spk" id="rep" aria-label="اسمعي تاني">🔊</button></div>
   <div class="wbig"><span class="em">${w[1]}</span><b>${w[0]}</b></div>
   <div class="posb">${[1,2,3].map(i=>`<button data-p="${i}">${POS[i]}</button>`).join('')}</div>`;
-  const ask=()=>say([w[0],`حرف ${nm(c)} فين؟ في الأول، ولا في النص، ولا في الآخر؟`]);ask();$('rep').onclick=ask;
+  const ask=()=>say([w[0],`أين حرفُ ${al(c)}؟ في أولِ الكلمة، أم في وسطِها، أم في آخرِها؟`]);ask();$('rep').onclick=ask;
   $('sc').querySelectorAll('.posb button').forEach(b=>b.onclick=()=>{
     if(lockd)return;
     if(+b.dataset.p===p){lockd=true;fOk(b)}else{fm++;sfx.bad();b.classList.add('wrong');say([pick(TRY),w[0]])}
@@ -782,9 +785,9 @@ function fShape(p){
   const c=fc,f=forms(c);let lockd=false;
   const ps=NJ.includes(c)?[1,3]:[1,2,3],opts=shuf(ps);
   sTip(`اختاري شكل ${c} ${POS[p]}`);
-  $('sc').innerHTML=`<div class="q">شكل <b>${c}</b> ${POS[p]} الكلمة؟ <button class="spk" id="rep" aria-label="اسمعي تاني">🔊</button></div>
+  $('sc').innerHTML=`<div class="q">شكل <b>${c}</b> ${POSQ[p]}؟ <button class="spk" id="rep" aria-label="اسمعي تاني">🔊</button></div>
   <div class="scards" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))">${opts.map(i=>`<button class="scard" data-p="${i}">${f[i]}</button>`).join('')}</div>`;
-  const ask=()=>say(`شكل حرف ${nm(c)} ${POS[p]} الكلمة، أنهي واحد؟`);ask();$('rep').onclick=ask;
+  const ask=()=>say(`ما شكلُ حرفِ ${al(c)} ${POSQ[p]}؟`);ask();$('rep').onclick=ask;
   $('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>{
     if(lockd)return;
     if(+b.dataset.p===p||f[+b.dataset.p]===f[p]){lockd=true;fOk(b)}else{fm++;sfx.bad();b.classList.add('wrong');say(pick(TRY))}
@@ -797,7 +800,7 @@ function fFinish(){
   $('sc').innerHTML=`<div class="done"><div class="stars">${'★'.repeat(s)}<span>${'★'.repeat(3-s)}</span></div><h2>برافو! عرفتي أشكال حرف ${fc}</h2>
   <div class="row"><button class="sec" data-go="forms">رجوع</button>${nx?`<button class="go" id="fnx">حرف ${nx} ◀</button>`:''}</div></div>`;
   if(nx)$('fnx').onclick=()=>fGame(nx);
-  sfx.win();confetti();say(['برافو!',`عرفتي أشكال حرف ${nm(fc)}`]);
+  sfx.win();confetti();say(['أحسنتِ!',`عرفتِ أشكالَ حرفِ ${al(fc)}`]);
 }
 
 /* ---------- album ---------- */
@@ -805,7 +808,7 @@ function renderAlbum(){
   $('albN').textContent=`جمعتي ${S.stk.length} ملصق من ${ALL.length}`;
   $('alb').innerHTML=ALL.map(c=>{const h=S.stk.includes(c);return `<button class="sl ${h?'has':''}" data-c="${c}" aria-label="ملصق حرف ${nm(c)}"><span class="se">${h?D[c][1][0][1]:'؟'}</span><span class="sc2">${c}</span></button>`}).join('');
 }
-$('alb').addEventListener('click',e=>{const b=e.target.closest('.sl');if(!b)return;const c=b.dataset.c;if(S.stk.includes(c))say(`${D[c][1][0][0]}، حرف ${nm(c)}`);else say(`لسه، خلّصي حرف ${nm(c)} علشان تاخدي الملصق ده`)});
+$('alb').addEventListener('click',e=>{const b=e.target.closest('.sl');if(!b)return;const c=b.dataset.c;if(S.stk.includes(c))say(`${D[c][1][0][0]}، حرفُ ${al(c)}`);else say(`أنهي حرفَ ${al(c)} لتحصلي على هذا الملصق`)});
 
 /* ---------- parents ---------- */
 function fillVoices(){
@@ -815,7 +818,7 @@ function fillVoices(){
   $('eSel').innerHTML=(T?`<option value="claude" ${engine()==='claude'?'selected':''}>صوت Claude</option>`:'')+`<option value="device" ${engine()==='device'?'selected':''}>صوت الجهاز</option>`;
   vs.innerHTML=voices.length?voices.map(v=>opt(v,V)).join(''):'<option>مفيش صوت عربي على الجهاز</option>';
   $('jSel').innerHTML=voices.length?`<option value="same" ${JV===V?'selected':''}>نفس الصوت الأساسي</option>`+voices.map(v=>opt(v,JV===V?null:JV)).join(''):'<option>—</option>';
-  $('nSel').value=S.names==='sc'?'sc':'eg';
+  $('nSel').value=S.names==='sc'?'sc':'fs';
   const eg=voices.some(isEG);
   $('vInfo').textContent=(T?'صوت Claude متاح هنا. ':'صوت Claude مش متاح هنا. ')+(!SS?'المتصفح ده مش بيدعم أصوات الجهاز.':voices.length?`الجهاز فيه ${voices.length} صوت عربي، ${eg?'منهم صوت مصري.':'ومفيش منهم صوت مصري.'}`:(voicesChecked?'مفيش صوت عربي على الجهاز.':'بندوّر على الأصوات…'));
 }
@@ -824,7 +827,7 @@ $('vSel').addEventListener('change',e=>{S.voice=e.target.value;save();loadVoices
 $('jSel').addEventListener('change',e=>{S.jvoice=e.target.value;save();loadVoices()});
 $('nSel').addEventListener('change',e=>{S.names=e.target.value;save()});
 $('rSel').addEventListener('change',e=>{S.rate=+e.target.value;save()});
-$('vTest').addEventListener('click',()=>say(['أهلًا يا شاطرة، يلّا نلعب','جمل، جيم','دَا، دِي، دُو']));
+$('vTest').addEventListener('click',()=>say(['مرحبًا يا بطلة، هيّا نلعب','جمل، جيم','دَا، دِي، دُو']));
 $('allChk').addEventListener('change',e=>{S.all=e.target.checked;save()});
 let rs=0;
 $('reset').addEventListener('click',()=>{
