@@ -309,6 +309,7 @@ td:first-child{font-size:26px;font-weight:800}
   </div>
 </section>
 
+<p id="snd" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:60;margin:0 auto;max-width:620px;background:#fff3cd;color:#5c4400;border-radius:16px;padding:10px 16px;font-size:16px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.2)" onclick="this.hidden=true">الصوت واقف في المتصفح ده. اقفل المتصفح خالص وافتحه تاني، أو جرّب متصفح تاني. (دوس هنا علشان تقفل الرسالة)</p>
 <script>
 {
 /* ---------- data ---------- */
@@ -438,6 +439,9 @@ function sayDevice(arr,id,fin){
       list.forEach(([t,v],i)=>{
         const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'ar-EG';if(v)u.voice=v;u.rate=S.rate;
         if(i===list.length-1)u.onend=fin;
+        if(i===0){let st=false;u.onstart=()=>{st=true;$('snd').hidden=true};
+          // the browser's speech engine sometimes hangs: tell the parent instead of staying silent
+          setTimeout(()=>{if(!st&&SS.speaking&&id===sayId){$('snd').hidden=false}},3000)}
         SS.speak(u);
       });
       if(SS.paused)SS.resume();
