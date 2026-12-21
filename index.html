@@ -510,12 +510,12 @@ function run(){
 function next(){step++;if(step<STEPS.length)run();else finish()}
 
 function intro(){
-  const [nm,ws]=D[cur];const w=ws[0];
+  const ln=nm(cur),ws=D[cur][1];const w=ws[0];
   tip('دوسي على الحرف واسمعيه');
   $('play').innerHTML=`<button class="big" id="bigL">${cur}</button><button class="word" id="w0"><span class="em">${w[1]}</span><span>${w[0]}</span></button><button class="go" id="go">يلّا نلعب ◀</button>`;
   const wig=()=>{const b=$('bigL');b.classList.remove('w');void b.offsetWidth;b.classList.add('w')};
-  say([`ده حرف ${nm}`,`${nm}، زيّ ${w[0]}`]);
-  $('bigL').onclick=()=>{wig();say(nm)};
+  say([`ده حرف ${ln}`,`${ln}، زيّ ${w[0]}`]);
+  $('bigL').onclick=()=>{wig();say(ln)};
   $('w0').onclick=()=>say(w[0]);
   $('go').onclick=next;
 }
@@ -530,9 +530,9 @@ function glyph(c,ch,W){
   return [W/2-(R-L)*k/2,W/2+(A-Dd)*k/2];
 }
 async function trace(){
-  const nm=nm(cur);
+  const ln=nm(cur);
   tip('ارسمي الحرف بصباعك فوق الحرف الفاتح');
-  say(`ارسمي حرف ${nm} بصباعك`);
+  say(`ارسمي حرف ${ln} بصباعك`);
   $('play').innerHTML=`<div class="pad" id="pad"><canvas id="gc"></canvas><canvas id="cv"></canvas></div><div class="row"><button class="sec" id="clr">امسحي ✖</button><button class="go" id="chk">خلّصت ✔</button></div>`;
   try{await document.fonts.load('800 100px "Baloo Bhaijaan 2"',cur)}catch(e){}
   if(!$('pad'))return;
@@ -553,7 +553,7 @@ async function trace(){
   const clear=()=>{strokes=[];x.clearRect(0,0,W,W)};
   $('clr').onclick=clear;
   $('chk').onclick=()=>{
-    if(!strokes.length){say(`ارسمي حرف ${nm} الأول`);return}
+    if(!strokes.length){say(`ارسمي حرف ${ln} الأول`);return}
     const N=150,k=N/W;
     const mk=f=>{const c=document.createElement('canvas');c.width=c.height=N;const a=c.getContext('2d',{willReadFrequently:true});a.scale(k,k);f(a);return a.getImageData(0,0,N,N).data};
     const mask=mk(a=>{const [p,q]=glyph(a,cur,W);a.fillStyle='#000';a.fillText(cur,p,q)});
@@ -568,9 +568,9 @@ async function trace(){
 }
 
 function balloons(){
-  const nm=nm(cur);let got=0,since=0;const GOAL=6;
+  const ln=nm(cur);let got=0,since=0;const GOAL=6;
   tip(`فرقعي البالونات اللي عليها ${cur}`);
-  say(`فرقعي البلالين اللي عليها حرف ${nm}`);
+  say(`فرقعي البلالين اللي عليها حرف ${ln}`);
   $('play').innerHTML=`<div class="cnt" id="cnt"></div><div class="sky2" id="ar"></div>`;
   const ar=$('ar'),upd=()=>{$('cnt').textContent=`🎈 ${got} من ${GOAL}`};upd();
   const dist=[...similar(cur),...shuf(ALL.filter(c=>c!==cur)).slice(0,5)];
@@ -600,7 +600,7 @@ function balloons(){
 }
 
 function starts(){
-  const nm=nm(cur),own=D[cur][1],R=3;let r=0;
+  const ln=nm(cur),own=D[cur][1],R=3;let r=0;
   tip('اختاري الصورة اللي اسمها بيبدأ بالحرف');
   const word=c=>{const w=pick(D[c][1]);return {t:w[0],e:w[1],c}};
   function round(){
@@ -611,7 +611,7 @@ function starts(){
     $('play').innerHTML=`<div class="q">مين بيبدأ بحرف <b>${cur}</b>؟ <button class="spk" id="rep" aria-label="اسمعي السؤال تاني">🔊</button></div>
     <div class="opts">${opts.map((o,i)=>`<div class="opt"><button class="pic" data-i="${i}" aria-label="صورة">${o.e}</button><button class="mini" data-s="${i}" aria-label="اسمعي اسم الصورة">🔊</button><span class="lab"></span></div>`).join('')}</div>
     <div class="cnt">${'⭐'.repeat(r)}${'⚪'.repeat(R-r)}</div>`;
-    const ask=()=>say(`مين اللي بيبدأ بحرف ${nm}؟`);ask();
+    const ask=()=>say(`مين اللي بيبدأ بحرف ${ln}؟`);ask();
     $('rep').onclick=ask;
     $('play').querySelectorAll('.mini').forEach(b=>b.onclick=()=>say(opts[b.dataset.s].t));
     $('play').querySelectorAll('.pic').forEach(b=>b.onclick=()=>{
