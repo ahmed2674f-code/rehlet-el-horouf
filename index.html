@@ -279,8 +279,7 @@ td:first-child{font-size:26px;font-weight:800}
         <select id="vSel"></select>
         <label for="jSel">صوت الكلمات اللي فيها جيم</label>
         <select id="jSel"></select>
-        <label for="nSel">أسماء الحروف</label>
-        <select id="nSel"><option value="fs">فصحى: باء، تاء، زاي</option><option value="sc">زي المدرسة: با، تا، زاي</option></select>
+
         <select id="rSel" aria-label="سرعة الكلام"><option value="0.7">كلام بطيء</option><option value="0.85">كلام متوسط</option><option value="1">كلام عادي</option></select>
         <div class="row" style="justify-content:flex-start"><button class="sec" id="vTest">جرّب: جمل، دا دي دو</button></div>
         <p id="vInfo" style="font-size:15px;color:var(--soft)"></p>
@@ -349,9 +348,9 @@ const D={
 'ي':['يَا',[['يد','✋'],['يقطين','🎃']]]
 };
 const FSN={'أ':'ألف','ب':'باء','ت':'تاء','ث':'ثاء','ج':'جيم','ح':'حاء','خ':'خاء','د':'دال','ذ':'ذال','ر':'راء','ز':'زاي','س':'سين','ش':'شين','ص':'صاد','ض':'ضاد','ط':'طاء','ظ':'ظاء','ع':'عين','غ':'غين','ف':'فاء','ق':'قاف','ك':'كاف','ل':'لام','م':'ميم','ن':'نون','ه':'هاء','و':'واو','ي':'ياء'};
-const nm=c=>S.names==='sc'?D[c][0]:FSN[c];
+const nm=c=>FSN[c];
 // "حرف الباء" in fusha; "حرف با" with the school names
-const al=c=>S.names==='sc'?D[c][0]:'ال'+FSN[c];
+const al=c=>'ال'+FSN[c];
 const GR=['بتثني','جحخ','دذ','رز','سش','صض','طظ','عغ','فق','كل','هو','مأ'];
 const similar=ch=>{const g=GR.find(g=>g.includes(ch));return g?[...g].filter(c=>c!==ch):[]};
 const SYL=SCHOOL.filter(c=>c!=='أ');
@@ -408,7 +407,7 @@ function loadVoices(){
 }
 if(SS){loadVoices();try{SS.addEventListener('voiceschanged',loadVoices)}catch(e){SS.onvoiceschanged=loadVoices}}
 try{const CL=window.claude;if(CL&&CL.use)Promise.resolve(CL.use('tts')).then(t=>{if(t){T=t;$('nov').hidden=true;fillVoices()}}).catch(()=>{})}catch(e){}
-setTimeout(()=>{voicesChecked=true;if(!T&&(!SS||!voices.length))$('nov').hidden=false;fillVoices()},2500);
+setTimeout(()=>{voicesChecked=true;ixP.then(()=>{if(!hasClips()&&!T&&(!SS||!voices.length))$('nov').hidden=false});fillVoices()},2500);
 function engine(){return S.eng==='device'||!T?(SS?'device':''):'claude'}
 // split a line so words with ج go to the ج voice, the rest to the main voice
 function segs(t){
@@ -420,17 +419,44 @@ function segs(t){
 }
 let sayId=0,lastCancel=0;
 function hush(){try{if(SS&&(SS.speaking||SS.pending)){SS.cancel();lastCancel=Date.now()}}catch(e){}}
+/* recorded voice: audio/index.json maps each line to a pack of {text: base64 mp3}; packs load when first needed */
+let IX=null;const PK={},CLIPS={},BUF={};let curSrc=null;
+const ixP=fetch('audio/index.json').then(r=>r.json()).then(j=>{IX=j;if(j.packs.length)$('nov').hidden=true;return j}).catch(()=>{IX={packs:[],map:{}};return IX});
+const hasClips=()=>!!(IX&&IX.packs.length);
+function pack(i){return PK[i]||(PK[i]=fetch('audio/'+IX.packs[i]).then(r=>r.json()).then(p=>{Object.assign(CLIPS,p)}).catch(()=>{delete PK[i]}))}
+// fetch the remaining packs quietly in the background, one at a time
+ixP.then(async()=>{await new Promise(r=>setTimeout(r,4000));for(let i=0;i<IX.packs.length;i++)await pack(i)});
+function b64ab(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
+async function getBuf(t){
+  if(BUF[t])return BUF[t];
+  await ixP;const i=IX.map[t];if(i===undefined)return null;
+  await pack(i);const a=ac();if(!a||!CLIPS[t])return null;
+  return new Promise(res=>{let ok=false;const good=x=>{if(!ok){ok=true;BUF[t]=x;res(x)}},bad=()=>{if(!ok){ok=true;res(null)}};
+    try{const p=a.decodeAudioData(b64ab(CLIPS[t]),good,bad);if(p&&p.then)p.then(good,bad)}catch(e){bad()}});
+}
+function stopClip(){try{curSrc&&curSrc.stop()}catch(e){}curSrc=null}
+function playBuf(b){return new Promise(r=>{try{const a=ac();const s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.onended=r;curSrc=s;s.start(0);setTimeout(r,b.duration*1000+500)}catch(e){r()}})}
+function speakOne(t,id){return new Promise(r0=>{
+  let d=false;const r=()=>{if(!d){d=true;r0()}};setTimeout(r,2000+t.length*120);
+  if(engine()==='claude'){T.speak([{text:t,language:'ar',rate:Math.max(.7,S.rate)}]).then(r).catch(e=>{if(e&&e.code==='not_granted'){T=null;S.eng='device'}r()});return}
+  sayDevice([t],id,r);
+})}
+async function sayRun(arr,id,fin){
+  for(const t of arr){
+    if(id!==sayId)return;
+    if(window.__said)window.__said.push(t);
+    const b=await getBuf(t);
+    if(id!==sayId)return;
+    if(b)await playBuf(b);else await speakOne(t,id);
+  }
+  fin();
+}
 function say(parts,cb){
   const arr=[].concat(parts).filter(Boolean);const id=++sayId;
   let done=false;const fin=()=>{if(!done){done=true;if(cb&&id===sayId)cb()}};
-  if(cb)later(fin,3500+arr.join('').length*150);
+  hush();stopClip();try{T&&T.stop()}catch(e){}
   if(!arr.length){if(cb)later(fin,600);return}
-  if(engine()==='claude'){
-    hush();
-    T.speak(arr.map(text=>({text,language:'ar',rate:Math.max(.7,S.rate)}))).then(fin).catch(e=>{if(e&&e.code==='not_granted'){T=null;S.eng='device';sayDevice(arr,id,fin)}});
-    return;
-  }
-  sayDevice(arr,id,fin);
+  sayRun(arr,id,fin);
 }
 function sayDevice(arr,id,fin){
   if(!SS){fin();return}
@@ -459,7 +485,7 @@ function sayDevice(arr,id,fin){
 
 /* ---------- navigation ---------- */
 function show(id){
-  stopGame();hush();try{T&&T.stop()}catch(e){}
+  stopGame();hush();stopClip();try{T&&T.stop()}catch(e){}
   const sec=id==='hk'?'syl':id;
   document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===sec));
   window.scrollTo(0,0);
@@ -679,7 +705,7 @@ function sLong(tg){
   $('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>{
     if(lockd)return;const o=opts[b.dataset.i];
     if(o===t){lockd=true;b.classList.add('right');sOk(t)}
-    else{sm++;sfx.bad();b.classList.add('wrong');say([`هذا ${o.s}`,'استمعي مرة أخرى',t.s])}
+    else{sm++;sfx.bad();b.classList.add('wrong');say(['هذا',o.s,'استمعي مرة أخرى',t.s])}
   });
 }
 function sChoose(tg){
@@ -694,7 +720,7 @@ function sChoose(tg){
   $('sc').querySelectorAll('.scard').forEach(b=>b.onclick=()=>{
     if(lockd)return;const o=opts[b.dataset.i];
     if(o.t===tg.t){lockd=true;b.classList.add('right');sOk(tg)}
-    else{sm++;sfx.bad();b.classList.add('wrong');say([`هذا ${o.s}`,'استمعي مرة أخرى',tg.s])}
+    else{sm++;sfx.bad();b.classList.add('wrong');say(['هذا',o.s,'استمعي مرة أخرى',tg.s])}
   });
 }
 function sBuild(tg){
@@ -712,7 +738,7 @@ function sBuild(tg){
   const check=()=>{
     if(!L||Vi<0||lockd)return;
     if(L===tg.c&&Vi===tg.i){lockd=true;sOk(tg)}
-    else{sm++;sfx.bad();const made=syl(L,Vi);say([`هذا ${made.s}`,'نريد',tg.s]);lockd=true;later(()=>{L='';Vi=-1;lockd=false;draw()},2200)}
+    else{sm++;sfx.bad();const made=syl(L,Vi);say(['هذا',made.s,'نريد',tg.s]);lockd=true;later(()=>{L='';Vi=-1;lockd=false;draw()},2200)}
   };
   $('pL').onclick=e=>{const b=e.target.closest('button');if(!b||lockd)return;L=b.dataset.c;say(nm(L));draw();check()};
   $('pV').onclick=e=>{const b=e.target.closest('button');if(!b||lockd)return;Vi=+b.dataset.v;draw();check()};
@@ -818,14 +844,12 @@ function fillVoices(){
   $('eSel').innerHTML=(T?`<option value="claude" ${engine()==='claude'?'selected':''}>صوت Claude</option>`:'')+`<option value="device" ${engine()==='device'?'selected':''}>صوت الجهاز</option>`;
   vs.innerHTML=voices.length?voices.map(v=>opt(v,V)).join(''):'<option>مفيش صوت عربي على الجهاز</option>';
   $('jSel').innerHTML=voices.length?`<option value="same" ${JV===V?'selected':''}>نفس الصوت الأساسي</option>`+voices.map(v=>opt(v,JV===V?null:JV)).join(''):'<option>—</option>';
-  $('nSel').value=S.names==='sc'?'sc':'fs';
   const eg=voices.some(isEG);
   $('vInfo').textContent=(T?'صوت Claude متاح هنا. ':'صوت Claude مش متاح هنا. ')+(!SS?'المتصفح ده مش بيدعم أصوات الجهاز.':voices.length?`الجهاز فيه ${voices.length} صوت عربي، ${eg?'منهم صوت مصري.':'ومفيش منهم صوت مصري.'}`:(voicesChecked?'مفيش صوت عربي على الجهاز.':'بندوّر على الأصوات…'));
 }
 $('eSel').addEventListener('change',e=>{S.eng=e.target.value;save();fillVoices()});
 $('vSel').addEventListener('change',e=>{S.voice=e.target.value;save();loadVoices()});
 $('jSel').addEventListener('change',e=>{S.jvoice=e.target.value;save();loadVoices()});
-$('nSel').addEventListener('change',e=>{S.names=e.target.value;save()});
 $('rSel').addEventListener('change',e=>{S.rate=+e.target.value;save()});
 $('vTest').addEventListener('click',()=>say(['مرحبًا يا بطلة، هيّا نلعب','جمل، جيم','دَا، دِي، دُو']));
 $('allChk').addEventListener('change',e=>{S.all=e.target.checked;save()});
@@ -846,6 +870,26 @@ function renderParent(){
   $('allChk').checked=!!S.all;
   $('stat').innerHTML=ORDER.map(c=>{const s=S.st[c];return `<tr><td>${c}</td><td>${s&&s.d?'★'.repeat(s.s):'—'}</td><td>${s&&s.d?s.m:'—'}</td><td>${SYL.includes(c)?(S.sy[c]?'★'.repeat(S.sy[c]):'—'):''}</td><td>${SYL.includes(c)?(S.hk[c]?'★'.repeat(S.hk[c]):'—'):''}</td><td>${S.fm[c]?'★'.repeat(S.fm[c]):'—'}</td></tr>`}).join('');
 }
+
+/* ---------- every spoken line, for recording ---------- */
+window.__allLines=function(){
+  const out=new Set(),A=t=>{if(t)out.add(t)};
+  ['مرحبًا! أنا جمّول. هيّا نلعب بالحروف','هذا الحرف مقفل. أنهي الحروف التي قبله أولًا','هذا الحرف مقفل','أحسنتِ!','وربحتِ ملصقًا جديدًا','وفُتح لكِ حرفٌ جديد','قرأتِ الحركات','قرأتِ المقاطع','استمعي مرة أخرى','نريد','هذا','اضغطي على كل شكل واستمعي','مرحبًا يا بطلة، هيّا نلعب','جمل، جيم','دَا، دِي، دُو',...GOOD,...TRY].forEach(A);
+  ALL.forEach(c=>{
+    const w=D[c][1];
+    A(nm(c));A(`هذا حرفُ ${al(c)}`);A(`${nm(c)}، كما في كلمة ${w[0][0]}`);
+    w.forEach(x=>{A(x[0]);A(`لا، كلمة ${x[0]} تبدأ بحرفِ ${al(c)}`)});
+    A(`ارسمي حرفَ ${al(c)} بإصبعك`);A(`ارسمي حرفَ ${al(c)} أولًا`);A(`فرقعي البالونات التي عليها حرفُ ${al(c)}`);
+    A(`أيُّ صورةٍ تبدأ بحرفِ ${al(c)}؟`);A(`أنهيتِ حرفَ ${al(c)}`);
+    A(`حرفُ ${al(c)} يتغيّر شكلُه`);[0,1,2,3].forEach(i=>A(`${nm(c)} ${POSQ[i]}`));FW[c].forEach(x=>{if(x)A(x[0])});
+    A(`أين حرفُ ${al(c)}؟ في أولِ الكلمة، أم في وسطِها، أم في آخرِها؟`);
+    (NJ.includes(c)?[1,3]:[1,2,3]).forEach(p=>A(`ما شكلُ حرفِ ${al(c)} ${POSQ[p]}؟`));A(`عرفتِ أشكالَ حرفِ ${al(c)}`);
+    A(`${w[0][0]}، حرفُ ${al(c)}`);A(`أنهي حرفَ ${al(c)} لتحصلي على هذا الملصق`);
+  });
+  SYL.forEach(c=>[0,1,2].forEach(i=>{A(syl(c,i,'long').s);A(syl(c,i,'short').s);A(`${H3[i][1]}، ${c+H3[i][0]}`)}));
+  H3.forEach(h=>A(h[1]));
+  return [...out];
+};
 
 /* ---------- boot ---------- */
 function start(d){
