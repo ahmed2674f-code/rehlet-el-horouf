@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="claude:search" content="لعبة تعليمية للأطفال لتعلّم الحروف العربية والمقاطع مثل دا دي دو. يمرّ الطفل على خريطة حروف، يسمع الحرف، يرسمه بإصبعه، يفرقع البالونات، يختار الصورة التي تبدأ بالحرف، ويتعلّم الحركات القصيرة وأشكال الحرف في أول الكلمة ووسطها وآخرها، ويجمع ملصقات في ألبوم. رسوم ملوّنة بسماء وكثبان رملية وجمل كرتوني، وتشبه تطبيقات تعليم الأبجدية للأطفال.">
+<meta name="claude:search" content="لعبة تعليمية للأطفال لتعلّم الحروف العربية والمقاطع مثل دا دي دو. يمرّ الطفل على خريطة حروف، يسمع الحرف، يرسمه بإصبعه، يفرقع البالونات، يختار الصورة التي تبدأ بالحرف، ويتعلّم الحركات القصيرة وأشكال الحرف في أول الكلمة ووسطها وآخرها، ويلعب ألعاب حساب للعدّ والجمع والطرح حتى ٢٠، ويجمع ملصقات في ألبوم. رسوم ملوّنة بسماء وكثبان رملية وجمل كرتوني، وتشبه تطبيقات تعليم الأبجدية للأطفال.">
 <script>
 // shows any script error on screen, so a problem on a tablet can be reported
 window.addEventListener('error',function(e){try{var d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3cd;color:#5c4400;border-radius:12px;padding:10px;font:14px/1.4 Tahoma,sans-serif;direction:ltr;text-align:left';(document.body||document.documentElement).appendChild(d)}d.textContent='Error: '+(e.message||e)+' @'+(e.lineno||'')+' | '+navigator.userAgent}catch(_){}});
@@ -56,12 +56,12 @@ h1,h2,p{margin:0}
 .hero svg{width:min(78vw,420px);height:auto;display:block;cursor:pointer}
 .bub{background:var(--card);border-radius:24px;padding:8px 20px;font-size:20px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.12);position:relative;max-width:90%}
 .bub::after{content:"";position:absolute;bottom:-12px;right:40%;border:12px solid transparent;border-top-color:var(--card);border-bottom:0}
-.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:min(94vw,660px);margin-top:8px}.mb{grid-column:span 2}.mb:nth-child(n+4){grid-column:span 3}
+.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;width:min(94vw,660px);margin-top:8px}.mb{grid-column:span 2}
 .mb{background:var(--card);border-radius:28px;padding:14px 6px 10px;box-shadow:0 7px 0 rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;gap:2px}
 .mb:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.14)}
 .mb .g{font-size:clamp(26px,6vw,40px);font-weight:800;line-height:1.2}
 .mb .t{font-size:clamp(18px,4vw,24px);font-weight:800;color:var(--soft)}
-.mb:nth-child(1) .g{color:var(--acc)}.mb:nth-child(2) .g{color:#3a86ff}.mb:nth-child(3) .g{color:#b46cff}.mb:nth-child(4) .g{color:var(--ok)}.mb:nth-child(5) .g{color:var(--gold)}
+.mb:nth-child(1) .g{color:var(--acc)}.mb:nth-child(2) .g{color:#3a86ff}.mb:nth-child(3) .g{color:#b46cff}.mb:nth-child(4) .g{color:var(--ok)}.mb:nth-child(5) .g{color:#ff8c42}.mb:nth-child(6) .g{color:var(--gold)}
 .nov{margin-top:14px;background:#fff3cd;color:#5c4400;border-radius:16px;padding:8px 16px;font-size:16px;max-width:min(94vw,640px)}
 </style>
 <section class="scr on" id="home">
@@ -102,6 +102,7 @@ h1,h2,p{margin:0}
     <button class="mb" data-go="syl"><span class="g">دا دي دو</span><span class="t">المقاطع</span></button>
     <button class="mb" data-go="hk"><span class="g">دَ دِ دُ</span><span class="t">الحركات</span></button>
     <button class="mb" data-go="forms"><span class="g">بـ ـبـ ـب</span><span class="t">أشكال الحرف</span></button>
+    <button class="mb" data-go="math"><span class="g" dir="ltr">1 + 2</span><span class="t">الحساب</span></button>
     <button class="mb" data-go="album"><span class="g" id="hStk">★ 0</span><span class="t">ألبومي</span></button>
   </div>
   <p class="nov" id="nov" hidden>مفيش صوت عربي على الجهاز ده، فاللعبة مش هتتكلم. أندرويد: الإعدادات ← ابحث عن «تحويل النص إلى كلام» ← اختار محرك Google ← ⚙ ← تثبيت بيانات الصوت ← العربية. بعدها اقفل Chrome وافتحه تاني. التفاصيل في «للأهل».</p>
@@ -133,7 +134,7 @@ h1,h2,p{margin:0}
 #station{background:var(--sky)}
 .dots{display:flex;gap:8px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--card);opacity:.6}
 .dots i.d{background:var(--ok);opacity:1}.dots i.c{background:var(--acc);opacity:1;transform:scale(1.25)}
-.badge{white-space:nowrap;font-size:34px;font-weight:800;background:var(--card);border-radius:18px;padding:0 16px;line-height:1.4}
+.badge{flex:none;white-space:nowrap;font-size:34px;font-weight:800;background:var(--card);border-radius:18px;padding:0 16px;line-height:1.4}
 .guide{display:flex;align-items:center;gap:10px;padding:0 16px;justify-content:center}
 .guide .m{font-size:38px}
 .guide p{background:var(--card);border-radius:18px;padding:4px 16px;font-size:19px;font-weight:700}
@@ -230,6 +231,45 @@ h1,h2,p{margin:0}
   <div class="tiles" id="fT"></div>
 </section>
 
+<!-- ============ MATH ============ -->
+<style>
+#math{background:var(--sky)}
+#mT{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:0 16px 24px;max-width:900px}
+.mt{background:var(--card);border-radius:26px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 6px 0 rgba(0,0,0,.14)}
+.mt:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.mt .g{font-size:30px;font-weight:800;direction:ltr;color:#ff8c42;white-space:nowrap}
+.mt .n{font-size:20px;font-weight:800}
+.mt .ts{font-size:16px;color:#c7ccd8}.mt .ts b{color:var(--gold);font-weight:400}
+.mt small{font-size:14px;color:var(--soft)}
+.eq{direction:ltr;font-size:clamp(52px,14vw,92px);font-weight:800;background:var(--card);border-radius:30px;padding:0 30px;box-shadow:0 7px 0 rgba(0,0,0,.12);line-height:1.4;white-space:nowrap}
+.eq b{color:#ff8c42}
+.fr{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;max-width:min(94vw,640px);font-size:clamp(30px,8vw,46px);direction:ltr}
+.fr.sm{font-size:clamp(22px,6vw,34px)}
+.fr i{font-style:normal;position:relative}
+.fr i.gone{opacity:.3}.fr i.gone::after{content:"✖";position:absolute;left:0;right:0;top:-.1em;text-align:center;color:var(--acc);font-size:.9em}
+.fr .op{font-weight:800;color:#ff8c42;padding:0 8px}
+.nopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:14px;width:min(94vw,520px)}
+.nopts button{font-size:56px;font-weight:800;background:var(--card);border-radius:24px;min-height:96px;box-shadow:0 7px 0 rgba(0,0,0,.12);border:5px solid transparent;direction:ltr}
+.nopts button.right,.bask button.right{border-color:var(--ok);background:var(--dn)}
+.nopts button.wrong,.bask button.wrong{border-color:var(--acc);opacity:.55}
+.mword{font-size:38px;font-weight:800;color:var(--ok);min-height:56px}
+.train{display:flex;direction:ltr;gap:6px;align-items:flex-end;justify-content:center}
+.train .eng{font-size:clamp(40px,11vw,64px);line-height:1}
+.car{background:#3a86ff;color:#fff;border-radius:14px 14px 8px 8px;min-width:clamp(46px,12vw,68px);height:clamp(58px,15vw,76px);font-size:clamp(28px,8vw,42px);font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 #1d4fb8}
+.car.miss{background:var(--card);color:var(--acc);border:4px dashed var(--acc);box-shadow:none}
+.bask{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(94vw,620px)}
+.bask button{background:var(--card);border-radius:28px;padding:10px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 7px 0 rgba(0,0,0,.12);border:5px solid transparent}
+.bask .n{font-size:60px;font-weight:800;line-height:1.1}
+.bask .fr{font-size:clamp(18px,5vw,28px)}
+.hintb{background:var(--sand);color:#2b2140;border-radius:999px;padding:4px 18px;font-size:18px;font-weight:700}
+.lvl{font-size:16px;color:var(--soft);font-weight:700}
+</style>
+<section class="scr" id="math">
+  <div class="bar"><button class="back" data-go="home">→ رجوع</button><h2>حساب جمّول</h2></div>
+  <p class="sylHead">اختاري لعبة. كل ما تحلّي صح، الأرقام تكبر شوية</p>
+  <div id="mT"></div>
+</section>
+
 <!-- ============ ALBUM ============ -->
 <style>
 #album{background:var(--sand)}
@@ -295,6 +335,11 @@ td:first-child{font-size:26px;font-weight:800}
         <h3>التقدّم</h3>
         <table><thead><tr><th>الحرف</th><th>نجوم</th><th>أخطاء</th><th>مقاطع</th><th>حركات</th><th>أشكال</th></tr></thead><tbody id="stat"></tbody></table>
         <p style="font-size:14px;color:var(--soft)">التقدّم محفوظ على الجهاز ده بس؛ الآيباد والموبايل كل واحد ليه تقدّمه.</p>
+      </div>
+      <div class="box">
+        <h3>الحساب</h3>
+        <table><thead><tr><th>اللعبة</th><th>المستوى</th><th>نجوم</th></tr></thead><tbody id="mstat"></tbody></table>
+        <p style="font-size:14px;color:var(--soft)">المستوى بيطلع لوحده لما تخلّص لعبة بغلطة واحدة أو من غير غلط، وبينزل لو غلطت ٤ مرات أو أكتر.</p>
       </div>
       <div class="box">
         <h3>الحروف الجديدة</h3>
@@ -375,7 +420,7 @@ const stopGame=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers
 
 /* ---------- state ---------- */
 const KEY='harf-journey-v1';
-let S={st:{},sy:{},hk:{},fm:{},stk:[],voice:'',jvoice:'',eng:'',names:'fs',rate:0.85,all:false};
+let S={st:{},sy:{},hk:{},fm:{},stk:[],ml:{},mst:{},mstk:[],voice:'',jvoice:'',eng:'',names:'fs',rate:0.85,all:false};
 const ls=ch=>S.st[ch]||(S.st[ch]={s:0,d:0,m:0});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function unlocked(ch){
@@ -493,6 +538,7 @@ function show(id){
   if(id==='syl')renderSyl('long');
   if(id==='hk'){renderSyl('short');id='syl'}
   if(id==='forms')renderForms();
+  if(id==='math')renderMath();
   if(id==='album')renderAlbum();
   if(id==='home')renderHome();
   if(id==='parent')renderParent();
@@ -681,7 +727,7 @@ function renderSyl(m){
 $('sylT').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)sylGame(t.dataset.c)});
 let sl='',sr=0,sm=0;const SR=6;
 const sTip=t=>{$('sTip').textContent=t};
-function sylGame(c){sl=c;sr=0;sm=0;const m=smode;show('sgame');smode=m;$('sgBack').dataset.go=m==='short'?'hk':'syl';$('sgT').textContent=c||'🎲';if(m==='short'&&c)hIntro(c);else sRound()}
+function sylGame(c){sl=c;sr=0;sm=0;const m=smode;show('sgame');smode=m;$('sgBack').dataset.go=m==='short'?'hk':'syl';$('sgT').dir='';$('sgT').textContent=c||'🎲';if(m==='short'&&c)hIntro(c);else sRound()}
 function hIntro(c){
   sTip('دوسي على كل واحدة واسمعيها');$('sDots').innerHTML='';
   $('sc').innerHTML=`<div class="scards">${H3.map((h,i)=>`<button class="scard" data-i="${i}">${c+h[0]}<small>${h[1]}</small></button>`).join('')}</div><button class="go" id="hgo">يلّا نلعب ◀</button>`;
@@ -778,7 +824,7 @@ function renderForms(){
 $('fT').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const c=t.dataset.c;if(!unlocked(c)){sfx.bad();say('هذا الحرف مقفل');return}fGame(c)});
 let fc='',fr=0,fm=0,fq=[];
 function fGame(c){
-  fc=c;fr=0;fm=0;show('sgame');$('sgBack').dataset.go='forms';$('sgT').textContent=c;
+  fc=c;fr=0;fm=0;show('sgame');$('sgBack').dataset.go='forms';$('sgT').dir='';$('sgT').textContent=c;
   const where=shuf([1,2,3].filter(p=>FW[c][p-1])).slice(0,3).map(p=>['w',p]);
   const shapes=shuf(NJ.includes(c)?[1,3,1]:[1,2,3]).map(p=>['s',p]);
   fq=[...where,...shapes];fIntro();
@@ -829,12 +875,116 @@ function fFinish(){
   sfx.win();confetti();say(['أحسنتِ!',`عرفتِ أشكالَ حرفِ ${al(fc)}`]);
 }
 
+/* ---------- math ---------- */
+const NW=['صفر','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر','عشرون'];
+const FRUITS=['🍎','🍌','🍓','🍊','🍐','🍇','🍒','🥝'];
+const MA=[
+  {k:'count',n:'عدّي',g:'🍎🍎🍎',st:'🍓',intro:'عُدِّي الفاكهة واختاري الرقم الصحيح'},
+  {k:'add',n:'اجمعي',g:'2 + 3',st:'🍉',intro:'هيّا نجمع'},
+  {k:'sub',n:'اطرحي',g:'5 − 2',st:'🍌',intro:'هيّا نطرح'},
+  {k:'seq',n:'قطار الأرقام',g:'1 2 _ 4',st:'🚂',intro:'ما الرقم الناقص في القطار؟'},
+  {k:'cmp',n:'مين أكبر؟',g:'7 > 3',st:'⚖️',intro:'قارني بين العددين'}
+];
+const MQ={count:'عُدِّي الفاكهة. كم عددها؟',seq:'ما الرقم الناقص في القطار؟',big:'أيُّ عددٍ أكبر؟',small:'أيُّ عددٍ أصغر؟'};
+// level 1: up to 5 with pictures; 2: up to 10 with pictures; 3: up to 10, numbers only; 4: mostly 10, sometimes 20
+const mlv=k=>S.ml[k]||1;
+const LVN=['','حتى 5 بالصور','حتى 10 بالصور','حتى 10 بالأرقام','حتى 20'];
+const maxN=k=>{const l=mlv(k);return l===1?5:l<4?10:(Math.random()<.35?20:10)};
+const withPics=k=>mlv(k)<=2;
+function renderMath(){
+  $('mT').innerHTML=MA.map(m=>`<button class="mt" data-k="${m.k}"><span class="g">${m.g}</span><span class="n">${m.n}</span><span class="ts">${starsTxt(S.mst[m.k]||0)}</span><small>${LVN[mlv(m.k)]}</small></button>`).join('');
+}
+$('mT').addEventListener('click',e=>{const b=e.target.closest('.mt');if(b)mGame(b.dataset.k)});
+let mk='',mr=0,mm=0,mAdv=false;const MR=8;
+function mGame(k){
+  mk=k;mr=0;mm=0;show('sgame');$('sgBack').dataset.go='math';
+  const m=MA.find(x=>x.k===k);$('sgT').dir='ltr';$('sgT').textContent=m.g.replace('_','?');
+  sTip(m.intro);say(m.intro);later(mRound,1200);
+}
+const frow=(n,f,cls,gone=0)=>`<div class="fr ${n>10?'sm':''} ${cls||''}">${Array.from({length:n},(_,i)=>`<i class="${i>=n-gone?'gone':''}">${f}</i>`).join('')}</div>`;
+function nOpts(ans,cnt){const o=new Set([ans]);let t=0;while(o.size<cnt&&t<50){t++;const d=1+rnd(3);const v=ans+(Math.random()<.5?-d:d);if(v>=0&&v<=20)o.add(v)}return shuf([...o])}
+function mDots(){$('sDots').innerHTML=Array.from({length:MR},(_,i)=>`<i class="${i<mr?'d':i===mr?'c':''}"></i>`).join('')}
+function mRound(){
+  stopGame();mDots();mAdv=false;
+  ({count:mCount,add:mAdd,sub:mSub,seq:mSeq,cmp:mCmp})[mk]();
+}
+// shared: a row of number buttons; ok() gets the lines to say on a right answer
+function mAsk(html,ans,q,okLines,hintHtml){
+  const n=mlv(mk)>=3?4:3,opts=nOpts(ans,n);let lockd=false;
+  $('sc').innerHTML=`${html}${hintHtml?'<div id="mh"></div><button class="hintb" id="hb2">🍎 ساعديني</button>':''}
+  <div class="mword" id="mw"></div><div class="nopts">${opts.map(v=>`<button data-v="${v}">${v}</button>`).join('')}</div>
+  <button class="spk" id="rep" aria-label="اسمعي تاني">🔊</button>`;
+  const ask=()=>say(q);ask();$('rep').onclick=ask;
+  if(hintHtml)$('hb2').onclick=()=>{$('mh').innerHTML=hintHtml;$('hb2').remove()};
+  $('sc').querySelectorAll('.nopts button').forEach(b=>b.onclick=()=>{
+    if(lockd)return;const v=+b.dataset.v;
+    if(v===ans){lockd=true;b.classList.add('right');$('mw').textContent=NW[ans];mOk(okLines)}
+    else{mm++;sfx.bad();b.classList.add('wrong');say(pick(TRY));if(hintHtml&&$('hb2'))$('hb2').click()}
+  });
+}
+function mOk(lines){
+  sfx.ok();mr++;
+  const go=()=>{if(mAdv)return;mAdv=true;mr<MR?mRound():mFinish()};
+  say([...lines,pick(GOOD)],()=>later(go,500));later(go,9000);
+}
+function mCount(){
+  const N=1+rnd(maxN('count')),f=pick(FRUITS);
+  sTip('عُدّي الفاكهة واختاري الرقم');
+  mAsk(frow(N,f),N,MQ.count,[NW[N]]);
+}
+function mAdd(){
+  const mx=maxN('add'),a=1+rnd(mx-1),b=1+rnd(mx-a),s=a+b,f=pick(FRUITS);
+  const pic=`<div class="fr ${s>10?'sm':''}">${('<i>'+f+'</i>').repeat(a)}<span class="op">+</span>${('<i>'+f+'</i>').repeat(b)}</div>`;
+  sTip('اجمعي واختاري الإجابة');
+  mAsk(`<div class="eq">${a} <b>+</b> ${b} = <b>?</b></div>${withPics('add')?pic:''}`,s,[NW[a],'زائد',NW[b],'يساوي كم؟'],[NW[a],'زائد',NW[b],'يساوي',NW[s]],withPics('add')?null:pic);
+}
+function mSub(){
+  const mx=maxN('sub'),a=2+rnd(mx-1),b=1+rnd(a-1),r=a-b,f=pick(FRUITS);
+  const pic=frow(a,f,'',b);
+  sTip('اطرحي واختاري الإجابة');
+  mAsk(`<div class="eq">${a} <b>−</b> ${b} = <b>?</b></div>${withPics('sub')?pic:''}`,r,[NW[a],'ناقص',NW[b],'يساوي كم؟'],[NW[a],'ناقص',NW[b],'يساوي',NW[r]],withPics('sub')?null:pic);
+}
+function mSeq(){
+  const mx=maxN('seq'),len=5,st=rnd(Math.max(1,mx-len+2)),mi=1+rnd(len-2),miss=st+mi;
+  sTip('القطار ناقصه عربية. أنهي رقم؟');
+  mAsk(`<div class="train"><span class="eng">🚂</span>${Array.from({length:len},(_,i)=>i===mi?'<span class="car miss">?</span>':`<span class="car">${st+i}</span>`).join('')}</div>`,miss,MQ.seq,[NW[miss]]);
+}
+function mCmp(){
+  const mx=maxN('cmp');let x=rnd(mx+1),y=rnd(mx+1);while(y===x)y=rnd(mx+1);
+  const big=mlv('cmp')<2||Math.random()<.6,ans=big?Math.max(x,y):Math.min(x,y),oth=ans===x?y:x,f=pick(FRUITS),pic=withPics('cmp');
+  let lockd=false;
+  sTip(big?'اختاري العدد الأكبر':'اختاري العدد الأصغر');
+  $('sc').innerHTML=`<div class="q">${big?'أيُّ عددٍ أكبر؟':'أيُّ عددٍ أصغر؟'} <button class="spk" id="rep" aria-label="اسمعي تاني">🔊</button></div>
+  <div class="bask">${[x,y].map(v=>`<button data-v="${v}"><span class="n">${v}</span>${pic?frow(v,f):''}</button>`).join('')}</div><div class="mword" id="mw"></div>`;
+  const q=big?MQ.big:MQ.small,ask=()=>say(q);ask();$('rep').onclick=ask;
+  $('sc').querySelectorAll('.bask button').forEach(b=>b.onclick=()=>{
+    if(lockd)return;const v=+b.dataset.v;
+    if(v===ans){lockd=true;b.classList.add('right');$('mw').textContent=`${NW[ans]} ${big?'أكبر من':'أصغر من'} ${NW[oth]}`;mOk([NW[ans],big?'أكبر من':'أصغر من',NW[oth]])}
+    else{mm++;sfx.bad();b.classList.add('wrong');say(pick(TRY))}
+  });
+}
+function mFinish(){
+  stopGame();
+  const s=mm<=1?3:mm<=3?2:1,l=mlv(mk);let up=false;
+  S.mst[mk]=Math.max(S.mst[mk]||0,s);
+  if(mm<=1&&l<4){S.ml[mk]=l+1;up=true}else if(mm>=4&&l>1)S.ml[mk]=l-1;
+  const m=MA.find(x=>x.k===mk);let stick='';if(!S.mstk.includes(mk)){S.mstk.push(mk);stick=m.st}
+  save();
+  $('sDots').innerHTML=Array.from({length:MR},()=>'<i class="d"></i>').join('');sTip('خلّصتي اللعبة!');
+  $('sc').innerHTML=`<div class="done"><div class="stars">${'★'.repeat(s)}<span>${'★'.repeat(3-s)}</span></div><h2>برافو! خلّصتي «${m.n}»</h2>
+  ${stick?`<p class="stk"><span>${stick}</span>ملصق جديد في الألبوم</p>`:''}${up?`<p class="stk"><span>🚀</span>المستوى الجاي: ${LVN[S.ml[mk]]}</p>`:''}
+  <div class="row"><button class="sec" data-go="math">رجوع</button><button class="go" id="again">العبي تاني ◀</button></div></div>`;
+  $('again').onclick=()=>mGame(mk);
+  sfx.win();confetti();say(['أحسنتِ! أنهيتِ اللعبة',stick&&'وربحتِ ملصقًا جديدًا',up&&'رائع! انتقلتِ إلى مستوى أصعب']);
+}
+
 /* ---------- album ---------- */
 function renderAlbum(){
-  $('albN').textContent=`جمعتي ${S.stk.length} ملصق من ${ALL.length}`;
+  $('albN').textContent=`جمعتي ${S.stk.length+S.mstk.length} ملصق من ${ALL.length+MA.length}`;
   $('alb').innerHTML=ALL.map(c=>{const h=S.stk.includes(c);return `<button class="sl ${h?'has':''}" data-c="${c}" aria-label="ملصق حرف ${nm(c)}"><span class="se">${h?D[c][1][0][1]:'؟'}</span><span class="sc2">${c}</span></button>`}).join('');
+  $('alb').innerHTML+=MA.map(m=>{const h=S.mstk.includes(m.k);return `<button class="sl ${h?'has':''}" data-m="${m.k}" aria-label="ملصق ${m.n}"><span class="se">${h?m.st:'؟'}</span><span class="sc2" style="font-size:16px">${m.n}</span></button>`}).join('');
 }
-$('alb').addEventListener('click',e=>{const b=e.target.closest('.sl');if(!b)return;const c=b.dataset.c;if(S.stk.includes(c))say(`${D[c][1][0][0]}، حرفُ ${al(c)}`);else say(`أنهي حرفَ ${al(c)} لتحصلي على هذا الملصق`)});
+$('alb').addEventListener('click',e=>{const b=e.target.closest('.sl');if(!b)return;if(b.dataset.m)return;const c=b.dataset.c;if(S.stk.includes(c))say(`${D[c][1][0][0]}، حرفُ ${al(c)}`);else say(`أنهي حرفَ ${al(c)} لتحصلي على هذا الملصق`)});
 
 /* ---------- parents ---------- */
 function fillVoices(){
@@ -856,7 +1006,7 @@ $('allChk').addEventListener('change',e=>{S.all=e.target.checked;save()});
 let rs=0;
 $('reset').addEventListener('click',()=>{
   if(!rs){rs=1;$('reset').textContent='متأكد؟ دوس تاني علشان تمسح';setTimeout(()=>{rs=0;$('reset').textContent='امسح كل التقدّم'},4000);return}
-  S.st={};S.sy={};S.hk={};S.fm={};S.stk=[];S.all=false;save();rs=0;$('reset').textContent='اتمسح ✔';renderParent();
+  S.st={};S.sy={};S.hk={};S.fm={};S.stk=[];S.ml={};S.mst={};S.mstk=[];S.all=false;save();rs=0;$('reset').textContent='اتمسح ✔';renderParent();
 });
 let hT=null,hS=0;
 const hold=$('hold');
@@ -868,6 +1018,7 @@ function renderParent(){
   fillVoices();
   $('rSel').value=String(S.rate);
   $('allChk').checked=!!S.all;
+  $('mstat').innerHTML=MA.map(m=>`<tr><td style="font-size:16px">${m.n}</td><td>${LVN[mlv(m.k)]}</td><td>${S.mst[m.k]?'★'.repeat(S.mst[m.k]):'—'}</td></tr>`).join('');
   $('stat').innerHTML=ORDER.map(c=>{const s=S.st[c];return `<tr><td>${c}</td><td>${s&&s.d?'★'.repeat(s.s):'—'}</td><td>${s&&s.d?s.m:'—'}</td><td>${SYL.includes(c)?(S.sy[c]?'★'.repeat(S.sy[c]):'—'):''}</td><td>${SYL.includes(c)?(S.hk[c]?'★'.repeat(S.hk[c]):'—'):''}</td><td>${S.fm[c]?'★'.repeat(S.fm[c]):'—'}</td></tr>`}).join('');
 }
 
@@ -888,13 +1039,15 @@ window.__allLines=function(){
   });
   SYL.forEach(c=>[0,1,2].forEach(i=>{A(syl(c,i,'long').s);A(syl(c,i,'short').s);A(`${H3[i][1]}، ${c+H3[i][0]}`)}));
   H3.forEach(h=>A(h[1]));
+  NW.forEach(A);['زائد','ناقص','يساوي','يساوي كم؟','أكبر من','أصغر من','أحسنتِ! أنهيتِ اللعبة','رائع! انتقلتِ إلى مستوى أصعب'].forEach(A);
+  Object.values(MQ).forEach(A);MA.forEach(m=>A(m.intro));
   return [...out];
 };
 
 /* ---------- boot ---------- */
 function start(d){
   let j=null;try{j=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-  Object.assign(S,j||(d&&d.st?d:{}));S.hk=S.hk||{};S.fm=S.fm||{};
+  Object.assign(S,j||(d&&d.st?d:{}));S.hk=S.hk||{};S.fm=S.fm||{};S.ml=S.ml||{};S.mst=S.mst||{};S.mstk=S.mstk||[];
   if(![0.7,0.85,1].includes(S.rate))S.rate=0.85;
   loadVoices();renderHome();
 }
